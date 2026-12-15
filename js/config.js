@@ -5,19 +5,14 @@ export const CONFIG = Object.freeze({
   github: Object.freeze({
     user: "JiNS03",
     hiddenRepos: Object.freeze(["test", "test_01", "HelloCodespace", "CERTY_WebGL"]), // 연습 · 테스트용 저장소
-    // Codyssey 작업물 (이름은 대소문자 무시). 설명에 "Codyssey"가 들어간 저장소도 자동으로 포함된다.
-    codysseyRepos: Object.freeze([
-      "C1", "C2", "C3",
-      "A-1", "A-2", "A-3",
-      "B-1", "B-2",
-      "E1-1", "E1-2", "E1-3",
-    ]),
     // 다른 계정에 있는 참여 프로젝트 ("소유자/저장소"). 목록 맨 앞에 고정되고 Team 배지가 붙는다.
     extraRepos: Object.freeze(["2dion/CareBridge"]),
     // 지금 보고 있는 이 포트폴리오의 저장소 → "This site" 배지
     currentRepo: "1-1",
     // 비공개 저장소 소개 (토큰 없이 직접 작성한 데이터). 같은 사이트의 파일이라 API 한도와 무관하다.
     privateProjectsUrl: "data/private-projects.json",
+    // Codyssey 단계 · 미션 목록. 여기 적힌 저장소가 Codyssey 작업물이 된다 (설명에 "Codyssey"가 있는 저장소도 포함).
+    journeyUrl: "data/journey.json",
     timeoutMs: 8000, // 응답이 이보다 늦으면 실패로 처리
     cacheTtlMs: 10 * 60 * 1000, // 같은 탭에서 10분 동안은 다시 호출하지 않음 (시간당 60회 제한 대비)
   }),
@@ -28,6 +23,8 @@ export const CONFIG = Object.freeze({
   }),
   theme: Object.freeze({
     storageKey: "theme",
+    // false: 처음 방문하면 항상 라이트 모드. true로 바꾸면 시스템 설정(prefers-color-scheme)을 따른다.
+    followSystem: false,
   }),
   contact: Object.freeze({
     // Formspree 폼 주소 (예: https://formspree.io/f/xxxxxxx). 비어 있으면 실제 전송 없이 검증만 한다.
