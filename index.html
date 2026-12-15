@@ -33,29 +33,39 @@
 
   <!-- ===================== 헤더 / 네비게이션 ===================== -->
   <header class="site-header" id="site-header">
-    <nav class="nav container" aria-label="주요 메뉴">
-      <a class="nav__logo" href="#hero" aria-label="맨 위로">JiNS<span>.</span></a>
+    <!-- 메뉴는 가운데 컨테이너 안, 테마 스위치는 화면 오른쪽 끝 -->
+    <div class="site-header__bar">
+      <nav class="nav container" aria-label="주요 메뉴">
+        <a class="nav__logo" href="#hero" aria-label="맨 위로">JiNS<span>.</span></a>
 
-      <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="#about">소개</a></li>
-        <li><a class="nav__link" href="#featured">대표작</a></li>
-        <li><a class="nav__link" href="#skills">기술</a></li>
-        <li><a class="nav__link" href="#projects">프로젝트</a></li>
-        <li><a class="nav__link" href="#contact">연락</a></li>
-      </ul>
+        <ul class="nav__menu" id="nav-menu">
+          <li><a class="nav__link" href="#about">소개</a></li>
+          <li><a class="nav__link" href="#featured">대표작</a></li>
+          <li><a class="nav__link" href="#skills">기술</a></li>
+          <li><a class="nav__link" href="#projects">프로젝트</a></li>
+          <li><a class="nav__link" href="#contact">연락</a></li>
+        </ul>
 
-      <div class="nav__actions">
-        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-        </button>
         <button class="icon-btn nav__burger" id="nav-burger" type="button"
                 aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
           <span class="burger-line"></span>
           <span class="burger-line"></span>
           <span class="burger-line"></span>
         </button>
-      </div>
-    </nav>
+      </nav>
+
+      <!-- 다크 모드 스위치: 누르면 전환, 손잡이가 좌우로 이동 -->
+      <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="다크 모드">
+        <span class="theme-switch__track" aria-hidden="true">
+          <i class="fa-solid fa-sun theme-switch__bg theme-switch__bg--sun"></i>
+          <i class="fa-solid fa-moon theme-switch__bg theme-switch__bg--moon"></i>
+          <span class="theme-switch__thumb">
+            <i class="fa-solid fa-sun theme-switch__icon theme-switch__icon--sun"></i>
+            <i class="fa-solid fa-moon theme-switch__icon theme-switch__icon--moon"></i>
+          </span>
+        </span>
+      </button>
+    </div>
   </header>
 
   <main id="main">

@@ -32,12 +32,10 @@ export const initTheme = (store) => {
   updateSlice(store, "theme", initialTheme({ saved, followSystem, systemDark: systemDark.matches }));
 
   // 렌더: 상태 → 화면
+  //   스위치 모양(손잡이 위치 · 아이콘)은 CSS가 aria-checked 값을 보고 바꾼다
   watch(store, (s) => s.theme, ({ mode }) => {
-    const isDark = mode === "dark";
     document.documentElement.setAttribute("data-theme", mode);
-    button.innerHTML = `<i class="fa-solid ${isDark ? "fa-sun" : "fa-moon"}" aria-hidden="true"></i>`;
-    button.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
-    button.setAttribute("aria-pressed", String(isDark));
+    button.setAttribute("aria-checked", String(mode === "dark"));
   });
 
   // 이벤트: 클릭 → 상태 변경 + 저장

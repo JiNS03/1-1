@@ -36,6 +36,29 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
+/* 헤더 한 줄: [가운데 정렬된 메뉴 컨테이너] [화면 오른쪽 끝 테마 스위치] */
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.site-header__bar > .nav {
+  flex: 1;
+  min-width: 0;
+}
+
+.site-header__bar > .theme-switch {
+  flex-shrink: 0;
+  margin-right: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .site-header__bar > .theme-switch {
+    margin-right: var(--space-6);
+  }
+}
+
 /* ---------- 네비게이션 (Flexbox: 로고 왼쪽, 메뉴 오른쪽) ---------- */
 .nav {
   height: 100%;
@@ -53,12 +76,6 @@
 
 .nav__logo span {
   color: var(--color-primary);
-}
-
-.nav__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
 }
 
 /* 모바일: 메뉴는 숨겨진 드롭다운 */
