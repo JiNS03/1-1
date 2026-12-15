@@ -92,6 +92,7 @@
 [data-lang="Dockerfile"] { --lang: #384d54; }
 [data-lang="Kotlin"] { --lang: #a97bff; }
 [data-lang="C#"] { --lang: #178600; }
+[data-lang="TypeScript"] { --lang: #3178c6; }
 
 /* 화면이 커지면 바뀌는 토큰 */
 @media (min-width: 768px) {

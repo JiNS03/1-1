@@ -12,6 +12,8 @@ export const CONFIG = Object.freeze({
       "B-1", "B-2",
       "E1-1", "E1-2", "E1-3",
     ]),
+    // 다른 계정에 있는 참여 프로젝트 ("소유자/저장소"). 목록 맨 앞에 고정되고 Team 배지가 붙는다.
+    extraRepos: Object.freeze(["2dion/CareBridge"]),
     timeoutMs: 8000, // 응답이 이보다 늦으면 실패로 처리
     cacheTtlMs: 10 * 60 * 1000, // 같은 탭에서 10분 동안은 다시 호출하지 않음 (시간당 60회 제한 대비)
   }),

@@ -110,6 +110,11 @@
   border-radius: var(--radius-pill);
 }
 
+.badge--team {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
 /* 언어 표시 점 (색은 tokens.css의 [data-lang]에서) */
 .lang-dot {
   width: 10px;

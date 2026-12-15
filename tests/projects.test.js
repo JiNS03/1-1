@@ -9,6 +9,7 @@ import {
   summarize,
   codysseyTimeline,
   isCodysseyRepo,
+  buildProjectList,
   ALL,
   NO_LANGUAGE,
 } from "../js/domain/projects.js";
@@ -115,6 +116,54 @@ test("selectVisibleRepos: codysseyRepos 목록이 배지·타임라인에 반영
   const timeline = codysseyTimeline(items);
   assert.deepEqual(timeline.map((t) => t.name), ["C1", "A-1"]);
   assert.equal(timeline[0].summary, ""); // 설명이 없으면 빈 요약
+});
+
+const teamRepo = repo({
+  name: "CareBridge",
+  full_name: "2dion/CareBridge",
+  owner: { login: "2dion" },
+  description: "대전 코디세이 AI 네이티브 1기 Final Project",
+  language: "TypeScript",
+  archived: true,
+  homepage: "https://carebridge-booth.vercel.app",
+  pushed_at: "2026-12-07T00:00:00Z",
+  created_at: "2026-10-20T00:00:00Z",
+});
+const mine = (name, extra = {}) => repo({ name, full_name: `JiNS03/${name}`, owner: { login: "JiNS03" }, ...extra });
+
+test("buildProjectList: 참여 프로젝트는 보관 상태여도 포함, 맨 앞 고정, Team 표시", () => {
+  const items = buildProjectList(
+    { own: [mine("A-1", { description: "x", pushed_at: "2026-12-30T00:00:00Z" })], extra: [teamRepo] },
+    { user: "JiNS03" }
+  );
+  assert.deepEqual(items.map((i) => i.name), ["CareBridge", "A-1"]);
+  const [team, own] = items;
+  assert.equal(team.isTeam, true);
+  assert.equal(team.pinned, true);
+  assert.equal(team.owner, "2dion");
+  assert.equal(team.isCodyssey, true); // 한글 '코디세이'도 인식
+  assert.equal(team.homepage, "https://carebridge-booth.vercel.app");
+  assert.equal(own.isTeam, false);
+});
+
+test("buildProjectList: 같은 저장소가 양쪽에 있으면 한 번만", () => {
+  const items = buildProjectList(
+    { own: [mine("A-1")], extra: [mine("A-1")] },
+    { user: "JiNS03" }
+  );
+  assert.equal(items.length, 1);
+});
+
+test("computeStats: 공개 저장소 수 · 마지막 업데이트는 내 저장소만, 미션 수는 팀 포함", () => {
+  const items = buildProjectList(
+    { own: [mine("A-1", { pushed_at: "2026-11-01T00:00:00Z" }), mine("B-1")], extra: [teamRepo] },
+    { user: "JiNS03", codysseyRepos: ["A-1"] }
+  );
+  const stats = computeStats(items);
+  assert.equal(stats.repos, 2);
+  assert.equal(stats.missions, 2); // A-1 + CareBridge
+  assert.equal(stats.languages, 2); // Python + TypeScript
+  assert.equal(stats.lastPushedAt, "2026-11-01T00:00:00Z"); // 팀 저장소(12/07)는 제외
 });
 
 test("codysseyTimeline: Codyssey 저장소만, 만든 날짜순", () => {

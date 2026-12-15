@@ -86,6 +86,20 @@
   gap: var(--space-1);
 }
 
+/* 팀 프로젝트: 소유자 이름을 작게 앞에 표시 */
+.project-card__owner {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
 .project-card__link {
   align-self: flex-start;
   display: inline-flex;

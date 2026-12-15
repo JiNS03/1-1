@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classifyResponse, fetchRepos, GitHubError } from "../js/api/github.js";
+import { classifyResponse, fetchRepos, fetchRepo, GitHubError } from "../js/api/github.js";
 
 const headers = (obj = {}) => ({ get: (key) => obj[key] ?? null });
 const response = ({ ok = true, status = 200, body = [], hdrs = {} } = {}) => ({
@@ -61,6 +61,27 @@ test("fetchRepos: 응답이 늦으면 timeout", async () => {
       signal.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })));
     });
   await assert.rejects(fetchRepos("u", { timeoutMs: 30, fetchImpl: neverResolves }), (err) => err.kind === "timeout");
+});
+
+test("fetchRepo: 저장소 하나를 가져오고, 형식이 틀리면 parse", async () => {
+  let calledUrl = "";
+  const ok = await fetchRepo("2dion/CareBridge", {
+    fetchImpl: async (url) => {
+      calledUrl = url;
+      return response({ body: { full_name: "2dion/CareBridge", name: "CareBridge" } });
+    },
+  });
+  assert.equal(ok.data.name, "CareBridge");
+  assert.match(calledUrl, /\/repos\/2dion\/CareBridge$/);
+
+  await assert.rejects(
+    fetchRepo("2dion/CareBridge", { fetchImpl: async () => response({ body: [] }) }),
+    (err) => err.kind === "parse"
+  );
+});
+
+test("fetchRepo: '소유자/이름' 형식이 아니면 바로 실패", async () => {
+  await assert.rejects(fetchRepo("CareBridge"), (err) => err.kind === "not-found");
 });
 
 test("fetchRepos: 배열이 아닌 응답 → parse", async () => {
