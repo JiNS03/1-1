@@ -203,3 +203,12 @@
     display: none;
   }
 }
+
+/* 스팸 봇 함정 칸: 화면과 스크린 리더 모두에서 숨김 (display:none은 봇이 건너뛸 수 있어 위치로 숨긴다) */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

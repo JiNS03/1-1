@@ -1,7 +1,8 @@
 /**
  * 문의 폼
  *   input / blur → contact.values · touched · errors 변경 → 필드별 에러 표시/숨김
- *   submit       → preventDefault → 전체 검사 → sending → success | error
+ *   submit       → preventDefault → 전체 검사 → sending → Formspree 전송 → success | error
+ *   스팸 봇 함정 칸(_gotcha)이 채워져 있으면 실제로 보내지 않는다 (봇에게는 성공처럼 보임)
  */
 import { $, required } from "../core/dom.js";
 import { updateSlice, watch } from "../core/store.js";
@@ -101,9 +102,15 @@ export const initContactForm = (store) => {
 
     setContact({ status: "sending" });
     try {
-      const { sent } = await sendMessage(CONFIG.contact.endpoint, values);
+      const { endpoint, subject, timeoutMs } = CONFIG.contact;
+      const { sent, spam } = await sendMessage(endpoint, values, {
+        subject,
+        timeoutMs,
+        honeypot: form.elements._gotcha?.value ?? "",
+      });
       form.reset();
-      setContact({ status: "success", sent, values: EMPTY, errors: EMPTY, touched: UNTOUCHED });
+      // 봇(spam)에게도 평소와 같은 성공 문구를 보여 준다 → 걸러진 줄 모르게
+      setContact({ status: "success", sent: sent || Boolean(spam), values: EMPTY, errors: EMPTY, touched: UNTOUCHED });
     } catch {
       setContact({ status: "error" });
     }

@@ -7,16 +7,16 @@
    ?v=날짜: GitHub Pages는 CSS를 10분간 캐시한다. 배포 후 바로 새 파일을 받도록
    스타일을 바꿔 배포할 때마다 index.html과 이 파일의 v 값을 함께 올린다.
    ========================================================= */
-@import url("tokens.css?v=20261215b");
-@import url("base.css?v=20261215b");
-@import url("components.css?v=20261215b");
-@import url("layout.css?v=20261215b");
+@import url("tokens.css?v=20261215c");
+@import url("base.css?v=20261215c");
+@import url("components.css?v=20261215c");
+@import url("layout.css?v=20261215c");
 
-@import url("sections/hero.css?v=20261215b");
-@import url("sections/stats.css?v=20261215b");
-@import url("sections/about.css?v=20261215b");
-@import url("sections/journey.css?v=20261215b");
-@import url("sections/featured.css?v=20261215b");
-@import url("sections/skills.css?v=20261215b");
-@import url("sections/projects.css?v=20261215b");
-@import url("sections/contact.css?v=20261215b");
+@import url("sections/hero.css?v=20261215c");
+@import url("sections/stats.css?v=20261215c");
+@import url("sections/about.css?v=20261215c");
+@import url("sections/journey.css?v=20261215c");
+@import url("sections/featured.css?v=20261215c");
+@import url("sections/skills.css?v=20261215c");
+@import url("sections/projects.css?v=20261215c");
+@import url("sections/contact.css?v=20261215c");

@@ -27,8 +27,10 @@ export const CONFIG = Object.freeze({
     followSystem: false,
   }),
   contact: Object.freeze({
-    // Formspree 폼 주소 (예: https://formspree.io/f/xxxxxxx). 비어 있으면 실제 전송 없이 검증만 한다.
-    endpoint: "",
+    // Formspree 폼 주소 (공개용 주소라 비밀값이 아님). 비우면 실제 전송 없이 검증만 한다.
+    endpoint: "https://formspree.io/f/xdezzwja",
+    subject: "[포트폴리오] 새 문의",
+    timeoutMs: 10000,
     messageMinLength: 10,
   }),
   typing: Object.freeze({
