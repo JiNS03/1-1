@@ -1,0 +1,371 @@
+/* =========================================================
+   Codyssey Journey: 요약 → 단계 진행 바 → 단계별 미션 카드
+   단계 색은 tokens.css의 [data-phase] → var(--phase), var(--phase-soft)
+   ========================================================= */
+.journey {
+  position: relative;
+  margin-top: var(--space-12);
+  padding: var(--space-6);
+  border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(circle at 100% 0%, var(--color-primary-soft), transparent 40%),
+    radial-gradient(circle at 0% 100%, var(--color-accent-soft), transparent 40%),
+    var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.journey__message {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- 헤더: 제목 + 요약 숫자 ---------- */
+.journey__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.journey__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xl);
+  font-weight: 900;
+}
+
+.journey__title i {
+  color: var(--color-primary);
+}
+
+.journey__subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.journey__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.journey-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3) var(--space-2);
+}
+
+.journey-stat + .journey-stat {
+  border-left: 1px solid var(--color-border);
+}
+
+.journey-stat__value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.journey-stat__value i {
+  font-size: 0.7em;
+  color: #f59e0b;
+}
+
+.journey-stat__label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 단계 진행 바 ---------- */
+.journey-steps {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(96px, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* 점들을 잇는 선 (그라데이션) */
+.journey-steps::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 48px;
+  right: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #2f6bff, #0ea5a5, #f59e0b, #ec4899, #14b88a);
+  opacity: 0.5;
+}
+
+.journey-step__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
+  text-align: center;
+}
+
+.journey-step__dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #fff;
+  background: var(--phase);
+  box-shadow: 0 0 0 5px var(--color-surface), 0 6px 16px var(--phase-soft);
+  transition: transform var(--transition);
+}
+
+.journey-step__link:hover .journey-step__dot {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.journey-step__title {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.journey-step__count {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 단계 블록 ---------- */
+.journey__phases {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* 단계들을 세로로 잇는 선 */
+.journey__phases::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 19px;
+  width: 2px;
+  background: linear-gradient(#8b5cf6, #2f6bff, #0ea5a5, #f59e0b, #ec4899, #14b88a);
+  opacity: 0.35;
+}
+
+.journey-phase {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: var(--space-4);
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+.journey-phase__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--phase);
+  box-shadow: 0 0 0 4px var(--color-surface), 0 8px 18px var(--phase-soft);
+}
+
+.journey-phase__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--phase);
+}
+
+.journey-phase__title {
+  font-size: var(--fs-lg);
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+.journey-phase__summary {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.journey-phase__head {
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- 미션 카드 ---------- */
+.missions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.mission {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--phase);
+  border-radius: var(--radius-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.mission:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.mission--missing {
+  opacity: 0.7;
+}
+
+.mission__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.mission__name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+}
+
+.mission__date {
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.mission__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.mission__summary {
+  flex: 1;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.mission__summary.empty {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* 단계 색으로 물든 태그 */
+.mission__tags li {
+  color: var(--phase);
+  background: var(--phase-soft);
+}
+
+.mission__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.mission__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--phase);
+}
+
+.mission__links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Final Project (수상) 강조 ---------- */
+.journey-award {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: #7a4a00;
+  background: linear-gradient(120deg, #fde68a, #fbbf24);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+}
+
+.journey-phase--award .mission {
+  border: 1px solid transparent;
+  border-left: 4px solid var(--phase);
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    linear-gradient(120deg, #fbbf24, #f59e0b, #fde68a) border-box;
+}
+
+.journey-phase--award .journey-phase__icon {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+
+[data-theme="dark"] .journey-award {
+  color: #3b2400;
+}
+
+/* ---------- 반응형 ---------- */
+@media (min-width: 768px) {
+  .journey {
+    padding: var(--space-8);
+  }
+
+  .journey__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .journey__stats {
+    min-width: 360px;
+  }
+
+  .journey-phase {
+    grid-template-columns: 48px 1fr;
+    gap: var(--space-6);
+  }
+
+  .journey__phases::before {
+    left: 23px;
+  }
+
+  .journey-phase__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.1rem;
+  }
+
+  .missions--single {
+    grid-template-columns: minmax(0, 560px);
+  }
+}

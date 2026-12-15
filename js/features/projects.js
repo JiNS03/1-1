@@ -9,6 +9,7 @@ import { fetchRepos, fetchRepo, readAnyCache, reposCacheKey, repoCacheKey } from
 import { fetchLocalJSON } from "../api/localData.js";
 import { buildProjectList, filterByLanguage, languageOptions, ALL } from "../domain/projects.js";
 import { parsePrivateProjects } from "../domain/privateProjects.js";
+import { validateJourney, journeyRepoNames } from "../domain/journey.js";
 import { projectCard } from "../components/projectCard.js";
 import { filterBar } from "../components/filterBar.js";
 import { loadingView, errorView, emptyView } from "../components/statusView.js";
@@ -56,20 +57,38 @@ const collectPrivates = (result, codysseyRepos) => {
   return items;
 };
 
+/** Codyssey Journey JSON → 검증 통과 시 데이터, 실패하면 null (Codyssey 판정은 설명의 'Codyssey'로만) */
+const collectJourney = (result) => {
+  if (result.status !== "fulfilled") {
+    console.warn("[journey] journey.json 을 불러오지 못했습니다:", result.reason);
+    return null;
+  }
+  const problems = validateJourney(result.value);
+  if (problems.length) {
+    console.warn("[journey] journey.json 형식 오류:", problems.join(", "));
+    return null;
+  }
+  return result.value;
+};
+
 export const loadProjects = async (store, { force = false } = {}) => {
   const requestId = ++latestRequest;
-  const { user, hiddenRepos, codysseyRepos, extraRepos, currentRepo, privateProjectsUrl, timeoutMs, cacheTtlMs } = CONFIG.github;
+  const { user, hiddenRepos, extraRepos, currentRepo, privateProjectsUrl, journeyUrl, timeoutMs, cacheTtlMs } = CONFIG.github;
   const options = { timeoutMs, cacheTtlMs, force };
   updateSlice(store, "projects", { status: "loading", error: null, stale: false });
 
-  // 내 저장소 · 비공개 작업물 · 참여 프로젝트를 동시에 요청 (내 저장소 외의 실패는 전체 실패로 보지 않음)
-  const [own, privateData, ...extras] = await Promise.allSettled([
+  // 내 저장소 · 비공개 작업물 · Journey · 참여 프로젝트를 동시에 요청 (내 저장소 외의 실패는 전체 실패로 보지 않음)
+  const [own, privateData, journeyData, ...extras] = await Promise.allSettled([
     fetchRepos(user, options),
     fetchLocalJSON(privateProjectsUrl),
+    fetchLocalJSON(journeyUrl),
     ...extraRepos.map((fullName) => fetchRepo(fullName, options)),
   ]);
   if (requestId !== latestRequest) return;
 
+  const journey = collectJourney(journeyData);
+  updateSlice(store, "journey", { data: journey });
+  const codysseyRepos = journeyRepoNames(journey);
   const extra = collectExtras(extras, extraRepos);
   const privates = collectPrivates(privateData, codysseyRepos);
   const build = (ownData) => buildProjectList({ own: ownData, extra, privates }, { hiddenRepos, codysseyRepos, user, currentRepo });

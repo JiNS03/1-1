@@ -134,9 +134,3 @@ export const summarize = (description) => {
   return (match ? match[1] : description).trim();
 };
 
-/** Codyssey 작업물을 만든 날짜순으로 */
-export const codysseyTimeline = (items) =>
-  items
-    .filter(({ isCodyssey }) => isCodyssey)
-    .map((item) => ({ ...item, summary: summarize(item.description) }))
-    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));

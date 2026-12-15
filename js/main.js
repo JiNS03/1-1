@@ -20,6 +20,7 @@ import { initScrollEffects } from "./features/scrollEffects.js";
 import { initTyping } from "./features/typing.js";
 import { initProjects } from "./features/projects.js";
 import { initGithubSummary } from "./features/githubSummary.js";
+import { initJourney } from "./features/journey.js";
 import { initContactForm } from "./features/contactForm.js";
 
 const store = createAppStore();
@@ -31,6 +32,7 @@ const features = [
   ["scroll", () => initScrollEffects()],
   ["typing", () => initTyping()],
   ["github-summary", () => initGithubSummary(store)], // projects보다 먼저 구독해야 첫 로딩 상태도 받는다
+  ["journey", () => initJourney(store)],
   ["projects", () => initProjects(store)],
   ["contact", () => initContactForm(store)],
 ];

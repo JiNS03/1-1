@@ -7,7 +7,6 @@ import {
   languageOptions,
   computeStats,
   summarize,
-  codysseyTimeline,
   isCodysseyRepo,
   buildProjectList,
   ALL,
@@ -103,7 +102,7 @@ test("isCodysseyRepo: 지정 목록(대소문자 무시) 또는 설명의 'Codys
   assert.equal(isCodysseyRepo({ name: "Naru", description: "앱" }, list), false);
 });
 
-test("selectVisibleRepos: codysseyRepos 목록이 배지·타임라인에 반영된다", () => {
+test("selectVisibleRepos: codysseyRepos 목록이 배지에 반영된다", () => {
   const items = selectVisibleRepos(
     [
       repo({ name: "A-1", created_at: "2026-08-20T00:00:00Z" }),
@@ -113,9 +112,6 @@ test("selectVisibleRepos: codysseyRepos 목록이 배지·타임라인에 반영
     { codysseyRepos: ["C1", "A-1"] }
   );
   assert.deepEqual(items.filter((i) => i.isCodyssey).map((i) => i.name).sort(), ["A-1", "C1"]);
-  const timeline = codysseyTimeline(items);
-  assert.deepEqual(timeline.map((t) => t.name), ["C1", "A-1"]);
-  assert.equal(timeline[0].summary, ""); // 설명이 없으면 빈 요약
 });
 
 const teamRepo = repo({
@@ -174,15 +170,4 @@ test("currentRepo: 지금 보고 있는 저장소만 isCurrent (대소문자 무
   assert.deepEqual(items.filter((i) => i.isCurrent).map((i) => i.name), ["1-1"]);
   assert.equal(normalizeRepo(repo({ name: "E1-1" }), { currentRepo: "e1-1" }).isCurrent, true);
   assert.equal(normalizeRepo(repo({ name: "E1-1" })).isCurrent, false); // 설정이 없으면 표시 안 함
-});
-
-test("codysseyTimeline: Codyssey 저장소만, 만든 날짜순", () => {
-  const items = selectVisibleRepos([
-    repo({ name: "E1-2", description: "Codyssey E1-2 - 퀴즈", created_at: "2026-11-10T00:00:00Z" }),
-    repo({ name: "other", description: "개인 프로젝트" }),
-    repo({ name: "e1-1", description: "Codyssey E1-1: 워크스테이션", created_at: "2026-11-03T00:00:00Z" }),
-  ]);
-  const timeline = codysseyTimeline(items);
-  assert.deepEqual(timeline.map((t) => t.name), ["e1-1", "E1-2"]);
-  assert.equal(timeline[0].summary, "워크스테이션");
 });

@@ -23,6 +23,9 @@ export const createAppStore = () =>
       savedAt: null,
     },
 
+    // Codyssey Journey 단계 데이터 (data/journey.json, 불러오지 못하면 null)
+    journey: { data: null },
+
     // 문의 폼: idle → sending → success | error
     contact: {
       values: { name: "", email: "", message: "" },
