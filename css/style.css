@@ -3,17 +3,20 @@
    순서 = 토큰 → 기본 → 컴포넌트 → 레이아웃 → 섹션
    뒤로 갈수록 구체적이다. 같은 우선순위의 선택자는 뒤에 온 규칙이 이기므로,
    일반적인 컴포넌트(.icon-btn)를 먼저 두고 특정 위치의 규칙(.nav__burger)이 덮어쓰게 한다.
-   ========================================================= */
-@import url("tokens.css");
-@import url("base.css");
-@import url("components.css");
-@import url("layout.css");
 
-@import url("sections/hero.css");
-@import url("sections/stats.css");
-@import url("sections/about.css");
-@import url("sections/journey.css");
-@import url("sections/featured.css");
-@import url("sections/skills.css");
-@import url("sections/projects.css");
-@import url("sections/contact.css");
+   ?v=날짜: GitHub Pages는 CSS를 10분간 캐시한다. 배포 후 바로 새 파일을 받도록
+   스타일을 바꿔 배포할 때마다 index.html과 이 파일의 v 값을 함께 올린다.
+   ========================================================= */
+@import url("tokens.css?v=20261215");
+@import url("base.css?v=20261215");
+@import url("components.css?v=20261215");
+@import url("layout.css?v=20261215");
+
+@import url("sections/hero.css?v=20261215");
+@import url("sections/stats.css?v=20261215");
+@import url("sections/about.css?v=20261215");
+@import url("sections/journey.css?v=20261215");
+@import url("sections/featured.css?v=20261215");
+@import url("sections/skills.css?v=20261215");
+@import url("sections/projects.css?v=20261215");
+@import url("sections/contact.css?v=20261215");
