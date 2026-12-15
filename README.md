@@ -13,10 +13,12 @@
 | Hero | About |
 |:---:|:---:|
 | <img src="docs/desktop-hero.png" alt="데스크톱 Hero"> | <img src="docs/desktop-about.png" alt="데스크톱 About"> |
+| **대표작 · CareBridge** | **대표작 · 나루** |
+| <img src="docs/featured-carebridge.png" alt="대표작 CareBridge"> | <img src="docs/featured-naru.png" alt="대표작 나루"> |
 | **Skills** | **Projects** |
 | <img src="docs/desktop-skills.png" alt="데스크톱 Skills"> | <img src="docs/desktop-projects.png" alt="데스크톱 Projects"> |
-| **Contact** | |
-| <img src="docs/desktop-contact.png" alt="데스크톱 Contact"> | |
+| **Contact** | **Codyssey Journey** |
+| <img src="docs/desktop-contact.png" alt="데스크톱 Contact"> | <img src="docs/desktop-journey.png" alt="Codyssey Journey"> |
 
 ### 모바일 (390px)
 
@@ -50,14 +52,14 @@
 
 ```
 1-1/
-├── index.html              # 시맨틱 마크업 (Hero · About · Skills · Projects · Contact · Footer)
+├── index.html              # 시맨틱 마크업 (Hero · 소개 · 대표작 · 기술 · 프로젝트 · 연락 · Footer)
 ├── css/
 │   ├── style.css           # 진입점: 아래 파일을 순서대로 @import
 │   ├── tokens.css          # CSS 변수 (라이트 / [data-theme="dark"] / 언어 색)
 │   ├── base.css            # 리셋, 접근성, 공용 애니메이션
 │   ├── components.css      # 재사용 조각: .card .btn .chips .badge .status .field
 │   ├── layout.css          # 컨테이너, 헤더·네비(Flex), 섹션 틀, 푸터
-│   ├── sections/           # 섹션별 스타일 (hero, stats, about, skills, projects, contact)
+│   ├── sections/           # 섹션별 스타일 (hero, stats, about, journey, featured, skills, projects, contact)
 │   └── noscript.css        # JS가 꺼졌을 때 대체 스타일
 ├── js/
 │   ├── main.js             # 진입점: store 생성 → 기능 초기화
@@ -70,6 +72,7 @@
 │   ├── features/           # 이벤트 → 상태 → 렌더를 잇는 기능 단위
 │   └── utils/              # 날짜 포맷, 안전한 저장소, HTML 이스케이프
 ├── data/
+│   ├── journey.json           # Codyssey 단계 · 미션 · 태그 (Codyssey 작업물 목록의 기준)
 │   └── private-projects.json  # 비공개 저장소 소개 (직접 작성, 코드 수정 없이 이 파일만 고치면 반영)
 ├── tests/                  # Node 내장 테스트 (node --test)
 ├── images/ · docs/         # 아바타·파비콘 / README 스크린샷
@@ -87,8 +90,8 @@
 | 브레이크포인트 | 기본 = 모바일, **768px** = 태블릿 (메뉴 펼침, 햄버거 숨김), **1024px** = 데스크톱 |
 | 네비게이션 배경 변경 | 스크롤 **60px** 이상 |
 | 맨 위로 버튼 | 스크롤 **300px** 이상 |
-| 스크롤 애니메이션 | Intersection Observer **threshold 0.2** |
-| 다크 모드 저장 | `localStorage`의 `theme` 키 |
+| 스크롤 애니메이션 | Intersection Observer **threshold 0.2**. 화면보다 긴 요소는 화면 높이의 0.2 이상 보이면 표시 |
+| 다크 모드 | 처음 방문하면 **라이트 모드**. 버튼으로 바꾸면 `localStorage`의 `theme` 키에 저장 |
 | CSS 불러오는 순서 | 토큰 → 기본 → 컴포넌트 → 레이아웃 → 섹션. 일반 규칙을 먼저 두고, 구체적인 규칙이 뒤에서 덮어씁니다 |
 
 ## 상태 → 렌더링 흐름
@@ -131,7 +134,8 @@
 
 - **Hero**: 점 격자 배경과 움직이는 빛, 실제 프로필을 `cat profile.json`처럼 보여 주는 터미널 카드
 - **GitHub 통계**: 공개 저장소 · 사용 언어 · Codyssey 미션 수 · 마지막 커밋을 API 데이터로 계산
-- **Codyssey Journey**: Codyssey 작업물(C1~3, A-1~3, B-1~2, E1-1~3, CareBridge, 1-1)을 만든 날짜순 타임라인으로 자동 생성. 목록은 `js/config.js`의 `codysseyRepos`이고, 설명에 "Codyssey"·"코디세이"가 들어간 저장소도 자동으로 포함
+- **Codyssey Journey**: 6단계(C 생성형 AI → A 서비스 개발 → B 데이터·AI 서비스 → Final Project → E1 개발 기본기 → 웹 프론트엔드), 미션 13개. 요약 숫자 · 단계 진행 바(클릭 시 이동) · 단계별 미션 카드(태그 · 링크) · Final 수상 강조. 단계와 태그는 `data/journey.json`, 날짜 · 설명 · 링크는 GitHub 데이터에서 가져와 합침
+- **대표작**: CareBridge와 나루를 문제 → 해결 → 맡은 일 / 주요 기능 → 기술 순서로 소개 (정적 HTML, JS 없이도 보임)
 - **팀 프로젝트**: 다른 계정의 참여 프로젝트([2dion/CareBridge](https://github.com/2dion/CareBridge), Codyssey Final Project 최우수상)를 `config.js`의 `extraRepos`로 지정해 함께 불러옴. 맨 앞 고정 + Team 배지. 통계의 "공개 저장소"는 내 계정 공개 저장소만 셈
 - **비공개 작업물** (Naru, Face Recognition, CERT): 비공개 저장소는 토큰 없이는 API로 읽을 수 없고, 토큰을 사이트에 넣으면 누구나 볼 수 있습니다. 그래서 보여 줄 내용만 `data/private-projects.json`에 직접 정리해 Private 배지와 함께 표시합니다. 저장소 링크는 만들지 않습니다.
 - **This site 표시**: 이 포트폴리오 저장소(1-1)는 카드와 타임라인에 "This site" 배지와 "지금 보고 있는 사이트" 문구로 표시 (`config.js`의 `currentRepo`)
@@ -154,21 +158,22 @@
 
 - [x] 🎁 **언어별 필터**: 저장소 언어로 버튼을 자동 생성하고 `filter()`로 표시
 - [x] 🎁 **타이핑 효과**: Hero 문구가 한 글자씩 써지고 지워짐
-- [x] 🎁 **시스템 다크 모드 감지**: 저장된 설정이 없으면 `prefers-color-scheme`를 따름
+- [x] 🎁 **시스템 다크 모드 감지**: `prefers-color-scheme` 감지 코드 구현 (`js/features/theme.js`). 기본은 라이트 모드로 두기 위해 지금은 `config.js`의 `theme.followSystem: false`로 꺼 둠 (true로 바꾸면 동작)
 - [ ] 🎁 **폼 실제 전송**: Formspree 연동 코드 완료 (`js/api/contact.js`). `js/config.js`의 `contact.endpoint`에 폼 주소를 넣으면 실제로 전송합니다. 지금은 비어 있어 "입력 확인" 메시지만 표시합니다.
 
 ## 테스트
 
 | 종류 | 대상 | 결과 |
 |---|---|---|
-| 단위 테스트 (`npm test`, Node 내장 `node:test`) | store, 프로젝트 가공·정렬·통계(팀 · 비공개 포함), 비공개 데이터 검증, 폼 검증, GitHub 에러 분류·시간 초과, 이스케이프 | **41 / 41 통과** |
-| 브라우저 E2E (Playwright + Chrome) | 모든 인터랙션, 반응형, 다크 모드 유지, 팀 · 비공개 프로젝트 표시, API 상태 7종 (로딩 · 403 · 500 → 재시도 · 빈 배열 · 네트워크 오류 · 이전 데이터 대체 · 캐시 재사용) | **46 / 46 통과** |
+| 단위 테스트 (`npm test`, Node 내장 `node:test`) | store, 프로젝트 가공·정렬·통계(팀 · 비공개 포함), Journey · 비공개 데이터 검증, 기본 테마, 폼 검증, GitHub 에러 분류·시간 초과, 이스케이프 | **46 / 46 통과** |
+| 브라우저 E2E (Playwright + Chrome) | 모든 인터랙션, 반응형, 기본 라이트 · 다크 모드 유지, 한국어 메뉴, Journey · 대표작, 팀 · 비공개 프로젝트 표시, API 상태 7종 (로딩 · 403 · 500 → 재시도 · 빈 배열 · 네트워크 오류 · 이전 데이터 대체 · 캐시 재사용) | **52 / 52 통과** |
 
-구조를 나누는 과정에서 생긴 버그 3개를 배포 전에 테스트로 잡았습니다.
+기능을 바꾸는 과정에서 생긴 버그 4개를 배포 전에 테스트로 잡았습니다.
 
 - 미션명에 `-`가 들어간 `E1-1`의 설명 요약이 잘리지 않음 (단위 테스트)
 - 실행 환경의 정렬 규칙에 따라 "기타" 필터 위치가 바뀜 (단위 테스트)
 - CSS 파일 순서 때문에 데스크톱에서 햄버거 버튼이 다시 보임 (E2E)
+- 모바일에서 화면보다 훨씬 긴 Journey가 스크롤 애니메이션 기준(보이는 비율 0.2)에 닿지 못해 계속 숨겨짐 (E2E)
 
 ## 실행 방법
 
