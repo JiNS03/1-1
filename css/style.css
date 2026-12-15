@@ -17,6 +17,10 @@
   --color-success: #138a5e;
   --color-header: rgba(247, 248, 251, 0.6);
   --color-header-scrolled: rgba(255, 255, 255, 0.94);
+  --color-grid: rgba(27, 31, 42, 0.09);
+  --color-primary-soft-strong: rgba(47, 107, 255, 0.35);
+  --color-accent-soft: rgba(20, 184, 138, 0.14);
+  --color-surface-glass: rgba(255, 255, 255, 0.82);
   --shadow-card: 0 2px 6px rgba(20, 30, 60, 0.06), 0 8px 24px rgba(20, 30, 60, 0.06);
   --shadow-card-hover: 0 6px 12px rgba(20, 30, 60, 0.08), 0 18px 40px rgba(20, 30, 60, 0.12);
 
@@ -62,6 +66,10 @@
   --color-success: #4fd6a2;
   --color-header: rgba(15, 19, 27, 0.6);
   --color-header-scrolled: rgba(21, 26, 36, 0.94);
+  --color-grid: rgba(230, 233, 240, 0.07);
+  --color-primary-soft-strong: rgba(107, 149, 255, 0.3);
+  --color-accent-soft: rgba(61, 219, 176, 0.14);
+  --color-surface-glass: rgba(26, 32, 48, 0.82);
   --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   --shadow-card-hover: 0 6px 12px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.4);
 }
@@ -321,13 +329,63 @@ button {
    5. Hero
    ========================================================= */
 .hero {
+  position: relative;
+  overflow: hidden;
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-12);
-  background:
-    radial-gradient(circle at 85% 20%, var(--color-primary-soft), transparent 45%),
-    radial-gradient(circle at 10% 85%, rgba(20, 184, 138, 0.1), transparent 40%);
+  padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-16);
+  /* 점 격자 배경 */
+  background-image: radial-gradient(var(--color-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* 아래쪽으로 갈수록 격자가 사라지게 */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(transparent, var(--color-bg));
+  pointer-events: none;
+}
+
+.hero__glow {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: float 12s ease-in-out infinite;
+}
+
+.hero__glow--a {
+  top: -120px;
+  right: -80px;
+  background: var(--color-primary-soft-strong);
+}
+
+.hero__glow--b {
+  bottom: -160px;
+  left: -120px;
+  background: var(--color-accent-soft);
+  animation-delay: -6s;
+}
+
+@keyframes float {
+  50% {
+    transform: translate(30px, 40px) scale(1.08);
+  }
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
 }
 
 .hero__inner {
@@ -337,9 +395,164 @@ button {
 }
 
 .hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   font-family: var(--font-mono);
   color: var(--color-primary);
   font-weight: 700;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-3);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: 999px;
+}
+
+.hero__badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.hero__title strong {
+  background: linear-gradient(120deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 터미널 카드 (테마와 상관없이 어두운 창) */
+.terminal {
+  margin: 0;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+  background: #0d1117;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(15, 25, 60, 0.28);
+  overflow: hidden;
+  transition: transform 0.5s ease;
+}
+
+.terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: var(--space-3) var(--space-4);
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot--r { background: #ff5f57; }
+.dot--y { background: #febc2e; }
+.dot--g { background: #28c840; }
+
+.terminal__title {
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #8b949e;
+}
+
+.terminal__body {
+  margin: 0;
+  padding: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.75;
+  overflow-x: auto;
+}
+
+.t-prompt { color: #3fb950; }
+.t-out { color: #e6edf3; font-weight: 700; }
+.t-key { color: #79c0ff; }
+.t-str { color: #a5d6ff; }
+.t-num { color: #ffa657; }
+
+.terminal__cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  background: #3fb950;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* =========================================================
+   GitHub 통계 카드
+   ========================================================= */
+.stats {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--space-12) * -1);
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.stat {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stat i {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+}
+
+.stat__num {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat__label {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
 }
 
 .hero__title {
@@ -347,10 +560,6 @@ button {
   line-height: 1.2;
   font-weight: 900;
   letter-spacing: -0.02em;
-}
-
-.hero__title strong {
-  color: var(--color-primary);
 }
 
 .hero__typing {
@@ -399,9 +608,21 @@ button {
 }
 
 .section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
   font-size: var(--fs-xl);
   font-weight: 900;
   margin-bottom: var(--space-4);
+}
+
+/* 제목 오른쪽으로 이어지는 그라데이션 선 */
+.section__title::after {
+  content: "";
+  flex: 1;
+  max-width: 320px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-border), transparent);
 }
 
 .section__title span {
@@ -487,6 +708,90 @@ button {
   font-weight: 700;
 }
 
+/* Codyssey 타임라인 */
+.journey {
+  margin-top: var(--space-12);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.journey__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-6);
+}
+
+.journey__title i {
+  color: var(--color-primary);
+}
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+  list-style: none;
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* 세로 선 */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--color-primary), var(--color-accent));
+  border-radius: 2px;
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--space-6) * -1 + 1px);
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid var(--color-primary);
+}
+
+.timeline__date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.timeline__name {
+  font-weight: 700;
+}
+
+.timeline__name a:hover {
+  color: var(--color-primary);
+}
+
+.timeline__desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.timeline__placeholder {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
 /* =========================================================
    8. Skills
    ========================================================= */
@@ -530,6 +835,9 @@ button {
 }
 
 .chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: var(--space-1) var(--space-3);
   font-size: var(--fs-sm);
   font-weight: 500;
@@ -581,6 +889,9 @@ button {
 }
 
 .project-card {
+  --lang: var(--color-text-muted);
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -596,6 +907,39 @@ button {
   transform: translateY(-6px);
   box-shadow: var(--shadow-card-hover);
   border-color: var(--color-primary);
+}
+
+/* 카드 위쪽 언어 색 띠 */
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--lang);
+}
+
+.project-card[data-lang="Python"] { --lang: #3572a5; }
+.project-card[data-lang="JavaScript"] { --lang: #f1e05a; }
+.project-card[data-lang="HTML"] { --lang: #e34c26; }
+.project-card[data-lang="CSS"] { --lang: #563d7c; }
+.project-card[data-lang="Jupyter Notebook"] { --lang: #da5b0b; }
+.project-card[data-lang="Dockerfile"] { --lang: #384d54; }
+.project-card[data-lang="Kotlin"] { --lang: #a97bff; }
+.project-card[data-lang="C#"] { --lang: #178600; }
+
+.project-card__badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.badge {
+  padding: 2px var(--space-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: 999px;
 }
 
 .project-card__head {
@@ -911,6 +1255,15 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .stats__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+  }
+
+  .journey {
+    padding: var(--space-8);
+  }
+
   .site-footer__inner {
     flex-direction: row;
     justify-content: space-between;
@@ -932,6 +1285,23 @@ button {
 
   .nav__menu {
     gap: var(--space-4);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .terminal__body {
+    font-size: 0.9rem;
+  }
+
+  /* 데스크톱에서만 살짝 기울인 3D 효과, hover 시 정면 */
+  .terminal {
+    transform: perspective(1200px) rotateY(-6deg) rotateX(3deg);
+  }
+
+  .terminal:hover {
+    transform: none;
   }
 
   .about__avatar {

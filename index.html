@@ -45,8 +45,11 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <p class="hero__eyebrow">Hello, World!</p>
+      <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
+      <div class="container hero__grid">
+      <div class="hero__inner">
+        <p class="hero__eyebrow"><span class="hero__badge">CS Student</span> Hello, World!</p>
         <h1 class="hero__title" id="hero-title">
           안녕하세요,<br><strong>JiNS</strong>입니다.
         </h1>
@@ -58,6 +61,54 @@
           <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
           <a class="btn btn--ghost" href="#contact">연락하기</a>
         </div>
+      </div>
+
+      <!-- 터미널 카드: 실제 프로필 정보를 코드처럼 표시 -->
+      <figure class="terminal" aria-label="터미널 형태의 프로필 요약">
+        <div class="terminal__bar" aria-hidden="true">
+          <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+          <span class="terminal__title">jins@portfolio: ~</span>
+        </div>
+        <pre class="terminal__body"><code><span class="t-prompt">$</span> whoami
+<span class="t-out">jins</span>
+
+<span class="t-prompt">$</span> cat profile.json
+{
+  <span class="t-key">"school"</span>: <span class="t-str">"Woosong Univ."</span>,
+  <span class="t-key">"major"</span>:  <span class="t-str">"Computer &amp; Info Security"</span>,
+  <span class="t-key">"year"</span>:   <span class="t-num">3</span>,
+  <span class="t-key">"stack"</span>:  [<span class="t-str">"Python"</span>, <span class="t-str">"JS"</span>, <span class="t-str">"Kotlin"</span>]
+}
+
+<span class="t-prompt">$</span> gh repo list --public | wc -l
+<span class="t-out" id="terminal-repos">loading...</span><span class="terminal__cursor" aria-hidden="true"></span></code></pre>
+      </figure>
+      </div>
+    </section>
+
+    <!-- GitHub 통계: API 데이터로 계산 -->
+    <section class="stats" aria-label="GitHub 활동 요약">
+      <div class="container stats__grid">
+        <article class="stat reveal">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <p class="stat__num" data-stat="repos">-</p>
+          <p class="stat__label">공개 저장소</p>
+        </article>
+        <article class="stat reveal">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <p class="stat__num" data-stat="languages">-</p>
+          <p class="stat__label">사용 언어</p>
+        </article>
+        <article class="stat reveal">
+          <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>
+          <p class="stat__num" data-stat="missions">-</p>
+          <p class="stat__label">Codyssey 미션</p>
+        </article>
+        <article class="stat reveal">
+          <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+          <p class="stat__num" data-stat="recent">-</p>
+          <p class="stat__label">마지막 커밋</p>
+        </article>
       </div>
     </section>
 
@@ -85,6 +136,14 @@
             </dl>
           </div>
         </div>
+
+        <!-- Codyssey 미션 타임라인: 저장소 설명에 'Codyssey'가 있는 저장소로 자동 생성 -->
+        <div class="journey reveal">
+          <h3 class="journey__title"><i class="fa-solid fa-route" aria-hidden="true"></i> Codyssey Journey</h3>
+          <ol class="timeline" id="timeline">
+            <li class="timeline__placeholder">미션 기록을 불러오는 중...</li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -96,25 +155,38 @@
           <article class="skill-card reveal">
             <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Language</h3>
             <ul class="chips">
-              <li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>Kotlin</li><li>C#</li>
+              <li><i class="fa-brands fa-python" aria-hidden="true"></i>Python</li>
+              <li><i class="fa-brands fa-js" aria-hidden="true"></i>JavaScript</li>
+              <li><i class="fa-brands fa-html5" aria-hidden="true"></i>HTML / CSS</li>
+              <li><i class="fa-brands fa-android" aria-hidden="true"></i>Kotlin</li>
+              <li><i class="fa-brands fa-microsoft" aria-hidden="true"></i>C#</li>
             </ul>
           </article>
           <article class="skill-card reveal">
             <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> AI · Data</h3>
             <ul class="chips">
-              <li>PyTorch</li><li>OpenCV</li><li>NumPy</li><li>Matplotlib</li>
+              <li><i class="fa-solid fa-fire" aria-hidden="true"></i>PyTorch</li>
+              <li><i class="fa-solid fa-eye" aria-hidden="true"></i>OpenCV</li>
+              <li><i class="fa-solid fa-table-cells" aria-hidden="true"></i>NumPy</li>
+              <li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Matplotlib</li>
             </ul>
           </article>
           <article class="skill-card reveal">
             <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Tools</h3>
             <ul class="chips">
-              <li>Git / GitHub</li><li>Docker</li><li>Linux (WSL)</li><li>VS Code</li>
+              <li><i class="fa-brands fa-git-alt" aria-hidden="true"></i>Git / GitHub</li>
+              <li><i class="fa-brands fa-docker" aria-hidden="true"></i>Docker</li>
+              <li><i class="fa-brands fa-linux" aria-hidden="true"></i>Linux (WSL)</li>
+              <li><i class="fa-solid fa-code" aria-hidden="true"></i>VS Code</li>
             </ul>
           </article>
           <article class="skill-card reveal">
             <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Interest</h3>
             <ul class="chips">
-              <li>정보보안</li><li>Android</li><li>Unity WebGL</li><li>웹 개발</li>
+              <li><i class="fa-solid fa-lock" aria-hidden="true"></i>정보보안</li>
+              <li><i class="fa-brands fa-android" aria-hidden="true"></i>Android</li>
+              <li><i class="fa-brands fa-unity" aria-hidden="true"></i>Unity WebGL</li>
+              <li><i class="fa-solid fa-globe" aria-hidden="true"></i>웹 개발</li>
             </ul>
           </article>
         </div>
