@@ -74,10 +74,17 @@
 | 이벤트 | 상태 변경 | 화면 업데이트 |
 |---|---|---|
 | 테마 버튼 `click` | `state.theme` + localStorage 저장 | `renderTheme()` → `<html data-theme>`와 아이콘 변경 |
-| 페이지 로드 / 재시도 `click` | `state.projects.status`: loading → success / empty / error | `renderProjects()` → 스피너 · 카드 · 에러 + 재시도 · 빈 메시지 |
+| 페이지 로드 / 재시도 `click` | `state.projects.status`: loading → success / empty / error | `renderProjects()` → 스피너 · 카드 · 에러 + 재시도 · 빈 메시지<br>같은 데이터로 GitHub 통계(숫자 카운트업), Codyssey 타임라인, 터미널 저장소 수도 함께 갱신 |
 | 폼 `input` / `blur` / `submit` | `state.form.errors`, `touched`, `status` | `renderField()`, `renderFormStatus()` → 에러 문구 표시·숨김, 성공 메시지 |
 | 필터 버튼 `click` | `state.projects.filter` | `renderProjects()` → 해당 언어 카드만 표시 |
 | 햄버거 `click` | `state.menuOpen` | `renderMenu()` → `classList.toggle('active')` |
+
+## 화면 구성 포인트
+
+- **Hero**: 점 격자 배경과 움직이는 빛, 실제 프로필을 `cat profile.json`처럼 보여 주는 터미널 카드
+- **GitHub 통계**: 공개 저장소 · 사용 언어 · Codyssey 미션 수 · 마지막 커밋을 API 데이터로 계산
+- **Codyssey Journey**: 설명에 "Codyssey"가 들어간 저장소를 만든 날짜순 타임라인으로 자동 생성
+- **프로젝트 카드**: 언어 색 띠, Codyssey 배지, 설명 있는 저장소를 앞쪽에 정렬
 
 ## 요구사항 체크
 
