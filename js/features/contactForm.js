@@ -1,7 +1,7 @@
 /**
  * 문의 폼
  *   input / blur → contact.values · touched · errors 변경 → 필드별 에러 표시/숨김
- *   submit       → preventDefault → 전체 검사 → sending → Formspree 전송 → success | error
+ *   submit       → preventDefault → 전체 검사 → sending → Apps Script로 전송(내 Gmail이 발송) → success | error
  *   스팸 봇 함정 칸(_gotcha)이 채워져 있으면 실제로 보내지 않는다 (봇에게는 성공처럼 보임)
  */
 import { $, required } from "../core/dom.js";
@@ -102,9 +102,8 @@ export const initContactForm = (store) => {
 
     setContact({ status: "sending" });
     try {
-      const { endpoint, subject, timeoutMs } = CONFIG.contact;
+      const { endpoint, timeoutMs } = CONFIG.contact;
       const { sent, spam } = await sendMessage(endpoint, values, {
-        subject,
         timeoutMs,
         honeypot: form.elements._gotcha?.value ?? "",
       });

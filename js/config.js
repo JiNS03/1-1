@@ -27,9 +27,9 @@ export const CONFIG = Object.freeze({
     followSystem: false,
   }),
   contact: Object.freeze({
-    // Formspree 폼 주소 (공개용 주소라 비밀값이 아님). 비우면 실제 전송 없이 검증만 한다.
-    endpoint: "https://formspree.io/f/xdezzwja",
-    subject: "[포트폴리오] 새 문의",
+    // Google Apps Script 웹 앱 주소 (server/contact-mail.gs를 배포한 /exec 주소, 공개용이라 비밀값 아님)
+    // 비우면 실제 전송 없이 검증만 한다.
+    endpoint: "https://script.google.com/macros/s/AKfycbyJvjdX7YdC8v_6SMkgqpzSEcp1YSk-UdvBSt3iC-4afQq0OPjd5UueHHtuK3RTPBY5/exec",
     timeoutMs: 10000,
     messageMinLength: 10,
   }),
