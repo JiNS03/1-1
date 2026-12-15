@@ -4,7 +4,7 @@
 export const CONFIG = Object.freeze({
   github: Object.freeze({
     user: "JiNS03",
-    hiddenRepos: Object.freeze(["test", "test_01", "HelloCodespace"]), // 연습용 저장소
+    hiddenRepos: Object.freeze(["test", "test_01", "HelloCodespace", "CERTY_WebGL"]), // 연습 · 테스트용 저장소
     // Codyssey 작업물 (이름은 대소문자 무시). 설명에 "Codyssey"가 들어간 저장소도 자동으로 포함된다.
     codysseyRepos: Object.freeze([
       "C1", "C2", "C3",
@@ -14,6 +14,8 @@ export const CONFIG = Object.freeze({
     ]),
     // 다른 계정에 있는 참여 프로젝트 ("소유자/저장소"). 목록 맨 앞에 고정되고 Team 배지가 붙는다.
     extraRepos: Object.freeze(["2dion/CareBridge"]),
+    // 비공개 저장소 소개 (토큰 없이 직접 작성한 데이터). 같은 사이트의 파일이라 API 한도와 무관하다.
+    privateProjectsUrl: "data/private-projects.json",
     timeoutMs: 8000, // 응답이 이보다 늦으면 실패로 처리
     cacheTtlMs: 10 * 60 * 1000, // 같은 탭에서 10분 동안은 다시 호출하지 않음 (시간당 60회 제한 대비)
   }),

@@ -115,6 +115,22 @@
   background: var(--color-primary-soft);
 }
 
+.badge--private {
+  color: var(--color-text-muted);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+}
+
+.badge i {
+  font-size: 0.85em;
+}
+
+/* 작은 칩 (카드 안 기술 목록) */
+.chips--sm li {
+  padding: 1px var(--space-2);
+  font-size: var(--fs-xs);
+}
+
 /* 언어 표시 점 (색은 tokens.css의 [data-lang]에서) */
 .lang-dot {
   width: 10px;

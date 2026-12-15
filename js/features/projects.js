@@ -6,7 +6,9 @@
 import { required } from "../core/dom.js";
 import { updateSlice, watch } from "../core/store.js";
 import { fetchRepos, fetchRepo, readAnyCache, reposCacheKey, repoCacheKey } from "../api/github.js";
+import { fetchLocalJSON } from "../api/localData.js";
 import { buildProjectList, filterByLanguage, languageOptions, ALL } from "../domain/projects.js";
+import { parsePrivateProjects } from "../domain/privateProjects.js";
 import { projectCard } from "../components/projectCard.js";
 import { filterBar } from "../components/filterBar.js";
 import { loadingView, errorView, emptyView } from "../components/statusView.js";
@@ -41,21 +43,36 @@ const collectExtras = (results, fullNames) =>
     )
     .filter(Boolean);
 
+/** 비공개 작업물 JSON → 검증 통과 항목만 (실패해도 전체 목록에는 영향 없음) */
+const collectPrivates = (result, codysseyRepos) => {
+  if (result.status !== "fulfilled") {
+    console.warn("[projects] 비공개 작업물 데이터를 불러오지 못했습니다:", result.reason);
+    return [];
+  }
+  const { items, rejected } = parsePrivateProjects(result.value, { codysseyRepos });
+  rejected.forEach(({ index, name, problems }) =>
+    console.warn(`[projects] private-projects.json #${index} (${name}) 건너뜀:`, problems.join(", "))
+  );
+  return items;
+};
+
 export const loadProjects = async (store, { force = false } = {}) => {
   const requestId = ++latestRequest;
-  const { user, hiddenRepos, codysseyRepos, extraRepos, timeoutMs, cacheTtlMs } = CONFIG.github;
+  const { user, hiddenRepos, codysseyRepos, extraRepos, privateProjectsUrl, timeoutMs, cacheTtlMs } = CONFIG.github;
   const options = { timeoutMs, cacheTtlMs, force };
   updateSlice(store, "projects", { status: "loading", error: null, stale: false });
 
-  // 내 저장소 목록과 참여 프로젝트를 동시에 요청 (참여 프로젝트 실패는 전체 실패로 보지 않음)
-  const [own, ...extras] = await Promise.allSettled([
+  // 내 저장소 · 비공개 작업물 · 참여 프로젝트를 동시에 요청 (내 저장소 외의 실패는 전체 실패로 보지 않음)
+  const [own, privateData, ...extras] = await Promise.allSettled([
     fetchRepos(user, options),
+    fetchLocalJSON(privateProjectsUrl),
     ...extraRepos.map((fullName) => fetchRepo(fullName, options)),
   ]);
   if (requestId !== latestRequest) return;
 
   const extra = collectExtras(extras, extraRepos);
-  const build = (ownData) => buildProjectList({ own: ownData, extra }, { hiddenRepos, codysseyRepos, user });
+  const privates = collectPrivates(privateData, codysseyRepos);
+  const build = (ownData) => buildProjectList({ own: ownData, extra, privates }, { hiddenRepos, codysseyRepos, user });
 
   if (own.status === "fulfilled") {
     const items = build(own.value.data);

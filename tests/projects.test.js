@@ -139,7 +139,7 @@ test("buildProjectList: 참여 프로젝트는 보관 상태여도 포함, 맨 �
   assert.deepEqual(items.map((i) => i.name), ["CareBridge", "A-1"]);
   const [team, own] = items;
   assert.equal(team.isTeam, true);
-  assert.equal(team.pinned, true);
+  assert.equal(team.priority, 2);
   assert.equal(team.owner, "2dion");
   assert.equal(team.isCodyssey, true); // 한글 '코디세이'도 인식
   assert.equal(team.homepage, "https://carebridge-booth.vercel.app");

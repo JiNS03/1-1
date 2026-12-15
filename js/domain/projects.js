@@ -16,11 +16,11 @@ export const isCodysseyRepo = ({ name, description }, codysseyRepos = []) =>
 /**
  * GitHub API 응답 하나 → 화면에서 쓰는 모양 (필요한 값만 구조분해로 꺼냄)
  * @param {object} repo  GitHub 저장소 객체
- * @param {{ codysseyRepos?: string[], user?: string, pinned?: boolean }} options
- *   user   : 내 GitHub 아이디. 소유자가 다르면 팀 프로젝트(isTeam)로 본다.
- *   pinned : 목록 맨 앞에 고정할지 (직접 지정한 참여 프로젝트)
+ * @param {{ codysseyRepos?: string[], user?: string, priority?: number }} options
+ *   user     : 내 GitHub 아이디. 소유자가 다르면 팀 프로젝트(isTeam)로 본다.
+ *   priority : 정렬 우선순위. 2 = 참여 프로젝트, 1 = 비공개 대표 작업물, 0 = 일반 저장소
  */
-export const normalizeRepo = (repo, { codysseyRepos = [], user = "", pinned = false } = {}) => {
+export const normalizeRepo = (repo, { codysseyRepos = [], user = "", priority = 0 } = {}) => {
   const {
     name,
     full_name: fullName = name,
@@ -36,10 +36,12 @@ export const normalizeRepo = (repo, { codysseyRepos = [], user = "", pinned = fa
 
   return {
     name,
+    repoName: name,
     fullName,
     owner,
     isTeam: Boolean(user && owner) && owner.toLowerCase() !== user.toLowerCase(),
-    pinned,
+    isPrivate: false,
+    priority,
     description: description?.trim() || "",
     language: language ?? NO_LANGUAGE,
     stars,
@@ -51,9 +53,9 @@ export const normalizeRepo = (repo, { codysseyRepos = [], user = "", pinned = fa
   };
 };
 
-/** 고정 → 설명 있음 → 최근 업데이트 순 */
+/** 우선순위(참여 → 비공개 대표 → 일반) → 설명 있음 → 최근 업데이트 순 */
 export const compareByQuality = (a, b) =>
-  Number(b.pinned) - Number(a.pinned) ||
+  (b.priority ?? 0) - (a.priority ?? 0) ||
   Number(Boolean(b.description)) - Number(Boolean(a.description)) ||
   new Date(b.updatedAt) - new Date(a.updatedAt);
 
@@ -65,17 +67,24 @@ export const selectVisibleRepos = (repos, { hiddenRepos = [], codysseyRepos = []
     .sort(compareByQuality);
 
 /**
- * 내 저장소 + 직접 지정한 참여 프로젝트를 하나의 목록으로.
- * 참여 프로젝트는 직접 고른 것이므로 보관(archived) 상태여도 포함하고 맨 앞에 고정한다.
- * 같은 저장소가 양쪽에 있으면 한 번만 넣는다.
+ * 내 공개 저장소 + 참여 프로젝트 + 비공개 대표 작업물을 하나의 목록으로.
+ *   extra    : 다른 계정의 저장소 원본 (보관 상태여도 포함, 맨 앞)
+ *   privates : parsePrivateProjects()로 변환한 항목. 같은 이름의 공개 저장소가 생기면 공개 쪽을 쓴다.
  */
-export const buildProjectList = ({ own = [], extra = [] }, { hiddenRepos = [], codysseyRepos = [], user = "" } = {}) => {
+export const buildProjectList = (
+  { own = [], extra = [], privates = [] },
+  { hiddenRepos = [], codysseyRepos = [], user = "" } = {}
+) => {
   const mine = selectVisibleRepos(own, { hiddenRepos, codysseyRepos, user });
-  const seen = new Set(mine.map(({ fullName }) => fullName.toLowerCase()));
-  const pinned = extra
-    .map((repo) => normalizeRepo(repo, { codysseyRepos, user, pinned: true }))
-    .filter(({ fullName }) => !seen.has(fullName.toLowerCase()));
-  return [...pinned, ...mine].sort(compareByQuality);
+  const seenFull = new Set(mine.map(({ fullName }) => fullName.toLowerCase()));
+  const seenName = new Set(mine.map(({ repoName }) => repoName.toLowerCase()));
+
+  const team = extra
+    .map((repo) => normalizeRepo(repo, { codysseyRepos, user, priority: 2 }))
+    .filter(({ fullName }) => !seenFull.has(fullName.toLowerCase()));
+  const privateOnly = privates.filter(({ fullName }) => !seenName.has(fullName.replace(/^private\//, "").toLowerCase()));
+
+  return [...team, ...privateOnly, ...mine].sort(compareByQuality);
 };
 
 /** 선택한 언어만 (All이면 전체) */
@@ -98,13 +107,13 @@ export const languageOptions = (items) => {
 
 /**
  * 통계 카드에 쓸 숫자
- *   repos    : 내 계정의 공개 저장소 수 (팀 프로젝트 제외)
- *   languages: 사용 언어 수 (팀 프로젝트 포함, '기타' 제외)
- *   missions : Codyssey 작업물 수 (팀 프로젝트 포함)
+ *   repos    : 내 계정의 공개 저장소 수 (팀 참여 · 비공개 제외)
+ *   languages: 사용 언어 수 (전체, '기타' 제외)
+ *   missions : Codyssey 작업물 수 (전체)
  */
 export const computeStats = (items) => {
   const languages = new Set(items.map(({ language }) => language).filter((lang) => lang !== NO_LANGUAGE));
-  const mine = items.filter(({ isTeam }) => !isTeam);
+  const mine = items.filter(({ isTeam, isPrivate }) => !isTeam && !isPrivate);
   const latest = mine.reduce(
     (best, item) => (!best || new Date(item.updatedAt) > new Date(best.updatedAt) ? item : best),
     null

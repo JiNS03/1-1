@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Naru",
+    "title": "나루 (Naru)",
+    "description": "대전 지하철·버스 즐겨찾기, 앱을 열지 않아도 보이는 홈 화면 위젯, 앱 안에서 끝나는 길찾기를 제공하는 안드로이드 앱",
+    "language": "Kotlin",
+    "stack": ["Kotlin", "Jetpack Compose", "Glance 위젯", "Room", "WorkManager", "Cloudflare Worker"],
+    "role": "개인 프로젝트",
+    "period": "2026.12",
+    "createdAt": "2026-12-04",
+    "updatedAt": "2026-12-14"
+  },
+  {
+    "name": "Face_recognition",
+    "title": "Face Recognition",
+    "description": "웹캠에서 얼굴을 찾고 직접 학습한 CNN으로 누구인지 확신도와 함께 알려 주는 얼굴 인식 실습과 로컬 웹 앱",
+    "language": "Python",
+    "stack": ["Python", "PyTorch", "OpenCV", "로컬 웹 앱"],
+    "role": "개인 프로젝트",
+    "period": "2026.12",
+    "createdAt": "2026-12-01",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "name": "CERT",
+    "title": "CERT",
+    "description": "정보처리기사 기출문제 퀴즈 게임. Gemini가 기출문제를 참고해 변형 문제를 만들고 AI 튜터가 질문에 답하는 캡스톤 디자인 프로젝트",
+    "language": "C#",
+    "stack": ["Unity (C#)", "FastAPI", "PostgreSQL (Supabase)", "Gemini API"],
+    "role": "4인 팀 · 캡스톤 디자인",
+    "team": true,
+    "period": "약 1개월",
+    "createdAt": "2026-05-01",
+    "updatedAt": "2026-08-13"
+  }
+]

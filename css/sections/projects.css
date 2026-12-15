@@ -94,6 +94,14 @@
   color: var(--color-text-muted);
 }
 
+.project-card__private-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
 .project-card__links {
   display: flex;
   flex-wrap: wrap;
