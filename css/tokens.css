@@ -29,7 +29,8 @@
 
   /* 폰트 */
   --font-base: "Noto Sans KR", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* JetBrains Mono에는 한글이 없어서, 한글은 Noto Sans KR로 이어서 그린다 */
+  --font-mono: "JetBrains Mono", "Noto Sans KR", ui-monospace, monospace;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
