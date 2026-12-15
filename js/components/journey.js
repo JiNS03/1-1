@@ -38,23 +38,6 @@ const summaryStats = ({ missions, phases, start, end, awards }) => {
     .join("");
 };
 
-/** 단계 진행 바 (클릭하면 해당 단계로 이동) */
-const stepper = (phases) => `
-  <ol class="journey-steps" aria-label="단계 바로 가기">
-    ${phases
-      .map(
-        ({ key, title, missions, award }) => `
-      <li class="journey-step" data-phase="${escapeHTML(key)}">
-        <a href="#${phaseId(key)}" class="journey-step__link">
-          <span class="journey-step__dot">${award ? '<i class="fa-solid fa-trophy" aria-hidden="true"></i>' : escapeHTML(key)}</span>
-          <span class="journey-step__title">${escapeHTML(title)}</span>
-          <span class="journey-step__count">${missions.length}개</span>
-        </a>
-      </li>`
-      )
-      .join("")}
-  </ol>`;
-
 const tagList = (tags) =>
   tags.length ? `<ul class="chips chips--sm mission__tags">${tags.map((t) => `<li>${escapeHTML(t)}</li>`).join("")}</ul>` : "";
 
@@ -84,7 +67,7 @@ const missionCard = (mission) => {
 };
 
 /** 단계 하나 */
-const phaseBlock = ({ key, title, summary, icon, award, missions, start, end }, index) => `
+const phaseBlock = ({ key, title, summary, icon, award, missions, start, end, step }) => `
   <section class="journey-phase ${award ? "journey-phase--award" : ""}" id="${phaseId(key)}" data-phase="${escapeHTML(key)}"
            aria-labelledby="${phaseId(key)}-title">
     <div class="journey-phase__marker" aria-hidden="true">
@@ -92,7 +75,7 @@ const phaseBlock = ({ key, title, summary, icon, award, missions, start, end }, 
     </div>
     <div class="journey-phase__body">
       <header class="journey-phase__head">
-        <p class="journey-phase__eyebrow">STEP ${String(index + 1).padStart(2, "0")} · ${escapeHTML(key)}${start ? ` · ${range(start, end)}` : ""}</p>
+        <p class="journey-phase__eyebrow">STEP ${String(step).padStart(2, "0")} · ${escapeHTML(key)}${start ? ` · ${range(start, end)}` : ""}</p>
         <h3 class="journey-phase__title" id="${phaseId(key)}-title">${escapeHTML(title)}</h3>
         ${award ? `<p class="journey-award"><i class="fa-solid fa-trophy" aria-hidden="true"></i> ${escapeHTML(award)}</p>` : ""}
         <p class="journey-phase__summary">${escapeHTML(summary)}</p>
@@ -100,6 +83,19 @@ const phaseBlock = ({ key, title, summary, icon, award, missions, start, end }, 
       <ul class="missions ${missions.length === 1 ? "missions--single" : ""}">
         ${missions.map(missionCard).join("")}
       </ul>
+    </div>
+  </section>`;
+
+/** 과정 하나: 머리말(과정 이름 · 기간 · 미션 수) + 단계들 */
+const courseBlock = ({ key, title, summary, missions, start, end, phases }) => `
+  <section class="journey-course" ${key ? `data-course="${escapeHTML(key)}"` : ""} aria-label="${escapeHTML(title || "미션")}">
+    ${title ? `
+    <header class="journey-course__head">
+      <span class="journey-course__badge">${escapeHTML(title)}</span>
+      <span class="journey-course__meta">${[summary, start ? range(start, end) : "", `미션 ${missions}개`].filter(Boolean).map(escapeHTML).join(" · ")}</span>
+    </header>` : ""}
+    <div class="journey__phases">
+      ${phases.map(phaseBlock).join("")}
     </div>
   </section>`;
 
@@ -112,9 +108,6 @@ export const journeyView = (journey) => `
     </div>
     <div class="journey__stats">${summaryStats(journey.summary)}</div>
   </header>
-  ${stepper(journey.phases)}
-  <div class="journey__phases">
-    ${journey.phases.map(phaseBlock).join("")}
-  </div>`;
+  ${journey.courses.map(courseBlock).join("")}`;
 
 export const journeyMessage = (text) => `<p class="journey__message">${escapeHTML(text)}</p>`;

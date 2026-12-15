@@ -16,8 +16,21 @@ export const validateJourney = (data) => {
   const problems = [];
   const keys = new Set();
   const repos = new Set();
+
+  // 과정(course): 선택 항목. 있으면 key · title 필수, 단계의 course는 여기 있는 key여야 한다
+  const courses = data.courses ?? [];
+  if (!Array.isArray(courses)) problems.push("courses: 배열이어야 합니다");
+  const courseKeys = new Set();
+  (Array.isArray(courses) ? courses : []).forEach((course, i) => {
+    if (typeof course?.key !== "string" || !course.key.trim()) problems.push(`courses[${i}].key: 비어 있습니다`);
+    else if (courseKeys.has(course.key)) problems.push(`courses[${i}].key: '${course.key}' 중복`);
+    else courseKeys.add(course.key);
+    if (typeof course?.title !== "string" || !course.title.trim()) problems.push(`courses[${i}].title: 비어 있습니다`);
+  });
+
   data.phases.forEach((phase, i) => {
     const at = `phases[${i}]`;
+    if (courseKeys.size && !courseKeys.has(phase?.course)) problems.push(`${at}.course: courses에 없는 과정입니다`);
     if (!PHASE_KEY.test(phase?.key ?? "")) problems.push(`${at}.key: 대문자 1~4자여야 합니다`);
     else if (keys.has(phase.key)) problems.push(`${at}.key: '${phase.key}' 중복`);
     keys.add(phase?.key);
@@ -84,10 +97,29 @@ export const buildJourney = (data, items = []) => {
 
   const all = phases.flatMap(({ missions }) => missions);
   const dates = all.map(({ createdAt }) => createdAt).filter(Boolean).sort(byDate);
+
+  // 단계에 전체 순번(STEP 01, 02 …)을 붙이고 과정별로 묶는다. 과정이 없으면 이름 없는 묶음 하나.
+  const numbered = phases.map((phase, index) => ({ ...phase, step: index + 1 }));
+  const courseList = data?.courses?.length ? data.courses : [{ key: "", title: "", summary: "" }];
+  const courses = courseList
+    .map((course) => {
+      const inCourse = numbered.filter((phase) => !course.key || phase.course === course.key);
+      const courseDates = inCourse.flatMap(({ start, end }) => [start, end]).filter(Boolean).sort(byDate);
+      return {
+        ...course,
+        phases: inCourse,
+        missions: inCourse.reduce((sum, { missions }) => sum + missions.length, 0),
+        start: courseDates[0] ?? null,
+        end: courseDates.at(-1) ?? null,
+      };
+    })
+    .filter(({ phases: list }) => list.length > 0);
+
   return {
     title: data?.title ?? "",
     subtitle: data?.subtitle ?? "",
-    phases,
+    phases: numbered,
+    courses,
     summary: {
       missions: all.length,
       phases: phases.length,

@@ -1,5 +1,5 @@
 /* =========================================================
-   Codyssey Journey: 요약 → 단계 진행 바 → 단계별 미션 카드
+   Codyssey Journey: 요약 → 과정(네이티브 · 올인원) → 단계별 미션 카드
    단계 색은 tokens.css의 [data-phase] → var(--phase), var(--phase-soft)
    ========================================================= */
 .journey {
@@ -86,69 +86,37 @@
   color: var(--color-text-muted);
 }
 
-/* ---------- 단계 진행 바 ---------- */
-.journey-steps {
-  position: relative;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(96px, 1fr);
-  gap: var(--space-2);
-  margin-bottom: var(--space-8);
-  padding-bottom: var(--space-2);
-  overflow-x: auto;
-  scrollbar-width: thin;
+/* ---------- 과정 (네이티브 · 올인원) ---------- */
+.journey-course + .journey-course {
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px dashed var(--color-border);
 }
 
-/* 점들을 잇는 선 (그라데이션) */
-.journey-steps::before {
-  content: "";
-  position: absolute;
-  top: 21px;
-  left: 48px;
-  right: 48px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #8b5cf6, #2f6bff, #0ea5a5, #f59e0b, #ec4899, #14b88a);
-  opacity: 0.5;
-}
-
-.journey-step__link {
-  position: relative;
+.journey-course__head {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1);
-  padding: 0 var(--space-1);
-  text-align: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-6);
 }
 
-.journey-step__dot {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-family: var(--font-mono);
+.journey-course__badge {
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--fs-md);
+  font-weight: 900;
+  color: var(--color-on-primary);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(120deg, var(--color-primary), var(--color-accent));
+  box-shadow: 0 6px 16px var(--color-primary-soft);
+}
+
+.journey-course[data-course="allinone"] .journey-course__badge {
+  background: linear-gradient(120deg, #ec4899, #14b88a);
+}
+
+.journey-course__meta {
   font-size: var(--fs-sm);
-  font-weight: 700;
-  color: #fff;
-  background: var(--phase);
-  box-shadow: 0 0 0 5px var(--color-surface), 0 6px 16px var(--phase-soft);
-  transition: transform var(--transition);
-}
-
-.journey-step__link:hover .journey-step__dot {
-  transform: translateY(-3px) scale(1.06);
-}
-
-.journey-step__title {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.journey-step__count {
-  font-size: var(--fs-xs);
   color: var(--color-text-muted);
 }
 

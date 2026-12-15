@@ -73,6 +73,30 @@ test("buildJourney: 미션에 날짜·요약을 합치고 단계 기간과 전�
   });
 });
 
+test("실제 journey.json: Final Project까지 네이티브 과정, E1부터 올인원 과정", () => {
+  const journey = buildJourney(realJourney, []);
+  assert.deepEqual(
+    journey.courses.map(({ title, phases }) => [title, phases.map((p) => p.key)]),
+    [["네이티브 과정", ["C", "A", "B", "F"]], ["올인원 과정", ["E1", "W"]]]
+  );
+  // STEP 번호는 과정이 바뀌어도 이어진다
+  assert.deepEqual(journey.courses[1].phases.map((p) => p.step), [5, 6]);
+});
+
+test("validateJourney: 단계의 course는 courses에 있어야 한다", () => {
+  const phase = { key: "C", title: "t", summary: "s", icon: "i", course: "x", missions: [{ repo: "C1" }] };
+  assert.match(validateJourney({ courses: [{ key: "native", title: "네이티브 과정" }], phases: [phase] }).join(), /course/);
+  assert.deepEqual(validateJourney({ courses: [{ key: "x", title: "X" }], phases: [phase] }), []);
+  assert.match(validateJourney({ courses: [{ key: "", title: "" }], phases: [phase] }).join(), /courses\[0\]/);
+});
+
+test("buildJourney: courses가 없으면 이름 없는 묶음 하나로", () => {
+  const journey = buildJourney({ phases: [{ key: "C", title: "c", summary: "s", icon: "i", missions: [{ repo: "C1" }] }] }, []);
+  assert.equal(journey.courses.length, 1);
+  assert.equal(journey.courses[0].title, "");
+  assert.equal(journey.courses[0].missions, 1);
+});
+
 test("buildJourney: 목록에서 못 찾은 미션도 이름과 태그로 표시 (found: false)", () => {
   const journey = buildJourney({ phases: [{ key: "C", title: "c", summary: "s", icon: "i", missions: [{ repo: "C9", tags: ["x"] }] }] }, []);
   const [mission] = journey.phases[0].missions;
