@@ -24,10 +24,34 @@
   color: #fff;
 }
 
+/* 대표 이미지의 초록 톤을 이어받아 숫자 · 흐름까지 한 장처럼 보이게 */
 .showcase__visual--carebridge {
+  justify-content: flex-start;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.18), transparent 40%),
-    linear-gradient(135deg, #0f766e, #14b88a 55%, #2f6bff);
+    radial-gradient(circle at 0% 0%, rgba(62, 159, 117, 0.55), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(31, 107, 79, 0.6), transparent 50%),
+    linear-gradient(180deg, #1c5a44, #123d2f);
+}
+
+/* 대표 이미지: 패널 위쪽을 꽉 채우고 아래 끝은 배경으로 스며들게 */
+.showcase__cover {
+  display: block;
+  width: calc(100% + var(--space-6) * 2);
+  max-width: none;
+  height: auto;
+  margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, #000 78%, transparent);
+  transition: transform 0.6s ease;
+}
+
+.showcase:hover .showcase__cover {
+  transform: scale(1.03);
+}
+
+.showcase__visual--carebridge .flow li::before {
+  color: #14532d;
 }
 
 .showcase__visual--naru {
