@@ -1,37 +1,105 @@
 /* =========================================================
-   About: 프로필 + 기본 정보 (Codyssey Journey는 journey.css)
+   About: 아바타(왼쪽) + 소개 · 기본 정보(오른쪽), 한 화면 섹션
+   (Codyssey Journey는 별도 섹션 #codyssey, 스타일은 journey.css)
    ========================================================= */
 .about {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  justify-items: center;
   gap: var(--space-8);
-  margin-top: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+/* ---------- 아바타 + 장식 ---------- */
+.about__visual {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  margin: 0;
 }
 
 .about__avatar {
+  position: relative;
   width: 200px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-  border: 4px solid var(--color-surface);
+  aspect-ratio: 1;
 }
 
+/* 뒤쪽 그라데이션 원 */
+.about__avatar::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--color-primary), var(--color-accent), var(--color-primary));
+  opacity: 0.85;
+}
+
+/* 천천히 도는 점선 고리 */
+.about__avatar::after {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  border: 2px dashed var(--color-primary-soft);
+  animation: spin 40s linear infinite;
+}
+
+.about__avatar img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 6px solid var(--color-surface);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.about__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-1) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- 글 ---------- */
 .about__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  width: 100%;
+}
+
+.about__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--color-accent);
 }
 
 .about__lead {
-  font-size: var(--fs-lg);
+  font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+  font-weight: 900;
+  line-height: 1.35;
 }
 
 .about__lead strong {
   color: var(--color-primary);
 }
 
+.about__text {
+  color: var(--color-text-muted);
+}
+
+/* 기본 정보 2×2 */
 .about__facts {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -40,14 +108,35 @@
 }
 
 .about__facts div {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  column-gap: var(--space-3);
+  align-items: center;
   padding: var(--space-3) var(--space-4);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.about__facts div:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.about__facts i {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
 }
 
 .about__facts dt {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   color: var(--color-text-muted);
 }
 
@@ -56,22 +145,92 @@
   font-weight: 700;
 }
 
+.about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ---------- 반응형 ---------- */
 @media (min-width: 768px) {
   .about {
-    flex-direction: row;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-16);
   }
 
   .about__avatar {
-    width: 220px;
-  }
-
-  .about__facts {
-    grid-template-columns: repeat(4, 1fr);
+    width: 230px;
   }
 }
 
 @media (min-width: 1024px) {
+  .about {
+    margin-top: var(--space-8);
+    padding: 0 var(--space-8);
+  }
+
   .about__avatar {
-    width: 260px;
+    width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__avatar::after {
+    animation: none;
+  }
+}
+
+/* 휴대폰: 한 화면에 들어가도록 아바타 · 간격을 줄인다 */
+@media (max-width: 767px) {
+  .about {
+    gap: 1.25rem;
+    margin-top: var(--space-4);
+  }
+
+  .about__avatar {
+    width: 128px;
+  }
+
+  .about__avatar::before {
+    inset: -8px;
+  }
+
+  .about__avatar::after {
+    inset: -18px;
+  }
+
+  .about__avatar img {
+    border-width: 4px;
+  }
+
+  .about__tag {
+    margin-top: var(--space-2);
+  }
+
+  .about__body {
+    gap: var(--space-3);
+  }
+
+  .about__facts {
+    gap: var(--space-2);
+    margin-top: 0;
+  }
+
+  .about__facts div {
+    grid-template-columns: 30px 1fr;
+    column-gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .about__facts i {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+
+  .about__facts dd {
+    font-size: var(--fs-sm);
   }
 }

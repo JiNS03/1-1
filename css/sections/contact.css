@@ -1,11 +1,107 @@
 /* =========================================================
-   Contact: 문의 폼 (필드 스타일은 components.css의 .field)
+   Contact: 연락처 패널(왼쪽) + 문의 폼(오른쪽), 한 화면 섹션
+   (필드 스타일은 components.css의 .field)
    ========================================================= */
+.contact {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* ---------- 연락처 패널 ---------- */
+.contact__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+  overflow: hidden;
+  color: #fff;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(140deg, var(--color-primary), #6d28d9 60%, var(--color-accent));
+  box-shadow: var(--shadow-card);
+}
+
+/* 오른쪽 아래 큰 종이비행기 장식 */
+.contact__info::after {
+  content: "\f1d8";
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+  font: var(--fa-font-solid);
+  font-size: 9rem;
+  opacity: 0.12;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.contact__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  opacity: 0.85;
+}
+
+.contact__headline {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.contact__text {
+  opacity: 0.9;
+}
+
+.contact__list {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.contact__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.contact__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.contact__list div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact__list small {
+  font-size: var(--fs-xs);
+  opacity: 0.8;
+}
+
+.contact__list a,
+.contact__list span:not(.contact__icon) {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.contact__list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 폼 ---------- */
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 640px;
   padding: var(--space-6);
 }
 
@@ -23,4 +119,87 @@
 
 .form-status.error {
   color: var(--color-error);
+}
+
+/* 태블릿부터: 이름 · 이메일을 한 줄에 두어 폼 높이를 줄인다 (한 화면에 들어가게) */
+@media (min-width: 768px) {
+  .contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+  }
+
+  .contact-form .field--wide,
+  .contact-form__submit,
+  .form-status {
+    grid-column: 1 / -1;
+  }
+
+  .contact-form__submit {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-8);
+  }
+
+  .contact__info {
+    justify-content: center;
+    padding: var(--space-8);
+  }
+
+  .contact-form {
+    padding: var(--space-8);
+  }
+}
+
+/* 휴대폰: 연락처 패널은 핵심(제목 · 이메일 · GitHub)만 */
+@media (max-width: 767px) {
+  .contact {
+    gap: var(--space-4);
+  }
+
+  .contact__info {
+    gap: var(--space-2);
+    padding: 1.25rem;
+  }
+
+  .contact__eyebrow,
+  .contact__text,
+  .contact__list li:nth-child(3) {
+    display: none;
+  }
+
+  .contact__list {
+    margin-top: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .contact__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .contact-form {
+    gap: var(--space-2);
+    padding: 1.25rem;
+  }
+
+  .contact-form textarea {
+    height: 6.5em;
+  }
+
+  /* 에러 문구 자리는 비어 있을 때 접어 둔다 (에러가 생기면 그때 한 줄 늘어남) */
+  .contact-form .field__error:empty {
+    min-height: 0;
+  }
+
+  /* 패널 제목이 같은 말을 하므로 섹션 설명은 숨김 */
+  #contact .section__desc {
+    display: none;
+  }
 }

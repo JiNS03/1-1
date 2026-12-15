@@ -182,6 +182,22 @@
   background: var(--color-bg-alt);
 }
 
+/* 한 화면 섹션 (소개 · 기술 · 연락)
+   메뉴로 이동하면 섹션 위쪽이 헤더 바로 아래(scroll-padding-top)에 맞춰지므로,
+   높이를 '화면 - 헤더'로 잡으면 그 섹션 하나만 화면을 꽉 채운다. 내용은 세로 가운데.
+   내용이 더 길면(좁은 모바일) 그만큼 늘어난다. */
+.section--screen {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
+  padding: var(--space-12) 0;
+}
+
+.section--screen > .container {
+  width: 100%;
+}
+
 .section__title {
   display: flex;
   align-items: center;
@@ -289,5 +305,16 @@
   .scroll-top {
     right: var(--space-8);
     bottom: var(--space-8);
+  }
+}
+
+/* 휴대폰: 위아래 여백을 줄여 내용이 한 화면에 들어가게 */
+@media (max-width: 767px) {
+  .section--screen {
+    padding: var(--space-6) 0;
+  }
+
+  .section--screen .section__desc {
+    margin-bottom: var(--space-4);
   }
 }

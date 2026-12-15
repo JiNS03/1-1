@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  <link rel="stylesheet" href="css/style.css?v=20261215">
-  <noscript><link rel="stylesheet" href="css/noscript.css?v=20261215"></noscript>
+  <link rel="stylesheet" href="css/style.css?v=20261215b">
+  <noscript><link rel="stylesheet" href="css/noscript.css?v=20261215b"></noscript>
 
   <!-- ES 모듈은 기본적으로 defer로 동작한다 (HTML을 다 읽은 뒤 실행) -->
   <script type="module" src="js/main.js" defer></script>
@@ -138,29 +138,48 @@
     </section>
 
     <!-- ===================== About ===================== -->
-    <section class="section" id="about" aria-labelledby="about-title">
+    <!-- section--screen: 메뉴로 이동하면 이 섹션 하나가 화면(헤더 아래)을 꽉 채운다 -->
+    <section class="section section--screen" id="about" aria-labelledby="about-title">
       <div class="container">
         <h2 class="section__title reveal" id="about-title"><span>01.</span> About</h2>
 
         <div class="about">
-          <figure class="about__avatar reveal">
-            <img src="images/avatar.svg" alt="안경을 쓰고 노트북 앞에 있는 JiNS의 아바타 일러스트" width="240" height="240">
+          <figure class="about__visual reveal">
+            <div class="about__avatar">
+              <img src="images/avatar.svg" alt="안경을 쓰고 노트북 앞에 있는 JiNS의 아바타 일러스트" width="240" height="240">
+            </div>
+            <figcaption class="about__tag"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Security · Web · AI</figcaption>
           </figure>
+
           <div class="about__body reveal">
-            <p class="about__lead">우송대학교 <strong>컴퓨터정보보안전공 3학년</strong> JiNS입니다.</p>
-            <p>
+            <p class="about__eyebrow">$ whoami</p>
+            <p class="about__lead">우송대학교 <strong>컴퓨터정보보안전공 3학년</strong><br>JiNS입니다.</p>
+            <p class="about__text">
               웹, 파이썬, 인공지능, 안드로이드 앱까지 여러 분야를 직접 만들어 보며 배우고 있습니다.
               만든 과정과 결과는 GitHub에 기록합니다.
             </p>
             <dl class="about__facts">
-              <div><dt>이름</dt><dd>JiNS</dd></div>
-              <div><dt>출생</dt><dd>2003년</dd></div>
-              <div><dt>학교</dt><dd>우송대학교</dd></div>
-              <div><dt>전공</dt><dd>컴퓨터정보보안 · 3학년</dd></div>
+              <div><i class="fa-solid fa-user" aria-hidden="true"></i><dt>이름</dt><dd>JiNS</dd></div>
+              <div><i class="fa-solid fa-cake-candles" aria-hidden="true"></i><dt>출생</dt><dd>2003년</dd></div>
+              <div><i class="fa-solid fa-school" aria-hidden="true"></i><dt>학교</dt><dd>우송대학교</dd></div>
+              <div><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><dt>전공</dt><dd>컴퓨터정보보안 · 3학년</dd></div>
             </dl>
+            <div class="about__links">
+              <a class="btn btn--primary btn--sm" href="https://github.com/JiNS03" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+              </a>
+              <a class="btn btn--ghost btn--sm" href="#codyssey">
+                <i class="fa-solid fa-route" aria-hidden="true"></i> Codyssey 여정 보기
+              </a>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- ===================== Codyssey Journey ===================== -->
+    <section class="section section--alt" id="codyssey" aria-label="Codyssey Journey">
+      <div class="container">
         <!-- data/journey.json(단계 · 태그) + GitHub 데이터(날짜 · 설명)로 JS가 그린다 -->
         <article class="journey reveal" id="journey" aria-label="Codyssey Journey">
           <p class="journey__message">미션 기록을 불러오는 중...</p>
@@ -169,7 +188,7 @@
     </section>
 
     <!-- ===================== 대표작 (Featured) ===================== -->
-    <section class="section section--alt" id="featured" aria-labelledby="featured-title">
+    <section class="section" id="featured" aria-labelledby="featured-title">
       <div class="container">
         <h2 class="section__title reveal" id="featured-title"><span>02.</span> Featured</h2>
         <p class="section__desc reveal">가장 깊게 파고든 두 프로젝트입니다.</p>
@@ -305,13 +324,17 @@
     </section>
 
     <!-- ===================== Skills ===================== -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
+    <section class="section section--alt section--screen" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <h2 class="section__title reveal" id="skills-title"><span>03.</span> Skills</h2>
+        <p class="section__desc reveal">직접 써 보며 익힌 기술과, 더 깊게 파고들고 싶은 분야입니다.</p>
 
         <div class="skills">
           <article class="skill-card card card--hover reveal">
-            <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Language</h3>
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <div><h3>Language</h3><p>주로 쓰는 언어</p></div>
+            </div>
             <ul class="chips">
               <li><i class="fa-brands fa-python" aria-hidden="true"></i>Python</li>
               <li><i class="fa-brands fa-js" aria-hidden="true"></i>JavaScript</li>
@@ -321,7 +344,10 @@
             </ul>
           </article>
           <article class="skill-card card card--hover reveal">
-            <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> AI · Data</h3>
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+              <div><h3>AI · Data</h3><p>모델 학습과 이미지 처리</p></div>
+            </div>
             <ul class="chips">
               <li><i class="fa-solid fa-fire" aria-hidden="true"></i>PyTorch</li>
               <li><i class="fa-solid fa-eye" aria-hidden="true"></i>OpenCV</li>
@@ -330,7 +356,10 @@
             </ul>
           </article>
           <article class="skill-card card card--hover reveal">
-            <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Tools</h3>
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+              <div><h3>Tools</h3><p>개발 환경과 협업</p></div>
+            </div>
             <ul class="chips">
               <li><i class="fa-brands fa-git-alt" aria-hidden="true"></i>Git / GitHub</li>
               <li><i class="fa-brands fa-docker" aria-hidden="true"></i>Docker</li>
@@ -339,7 +368,10 @@
             </ul>
           </article>
           <article class="skill-card card card--hover reveal">
-            <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Interest</h3>
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+              <div><h3>Interest</h3><p>더 파고들고 싶은 분야</p></div>
+            </div>
             <ul class="chips">
               <li><i class="fa-solid fa-lock" aria-hidden="true"></i>정보보안</li>
               <li><i class="fa-brands fa-android" aria-hidden="true"></i>Android</li>
@@ -352,7 +384,7 @@
     </section>
 
     <!-- ===================== Projects (GitHub API) ===================== -->
-    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
+    <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <h2 class="section__title reveal" id="projects-title"><span>04.</span> Projects</h2>
         <p class="section__desc reveal">공개 저장소는 GitHub API로 불러오고, 비공개 작업물은 직접 정리했습니다.</p>
@@ -371,10 +403,31 @@
     </section>
 
     <!-- ===================== Contact ===================== -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
+    <section class="section section--alt section--screen" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <h2 class="section__title reveal" id="contact-title"><span>05.</span> Contact</h2>
         <p class="section__desc reveal">궁금한 점이나 하고 싶은 이야기가 있다면 편하게 남겨 주세요.</p>
+
+        <div class="contact">
+        <aside class="contact__info reveal" aria-label="연락처">
+          <p class="contact__eyebrow">Let's talk</p>
+          <p class="contact__headline">함께 이야기해요</p>
+          <p class="contact__text">프로젝트, 스터디, 피드백 모두 환영합니다.</p>
+          <ul class="contact__list">
+            <li>
+              <span class="contact__icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+              <div><small>이메일</small><a href="mailto:tempera0925@naver.com">tempera0925@naver.com</a></div>
+            </li>
+            <li>
+              <span class="contact__icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+              <div><small>GitHub</small><a href="https://github.com/JiNS03" target="_blank" rel="noopener noreferrer">github.com/JiNS03</a></div>
+            </li>
+            <li>
+              <span class="contact__icon"><i class="fa-solid fa-school" aria-hidden="true"></i></span>
+              <div><small>소속</small><span>우송대학교 컴퓨터정보보안전공</span></div>
+            </li>
+          </ul>
+        </aside>
 
         <form class="contact-form card reveal" id="contact-form" novalidate>
           <div class="field">
@@ -389,9 +442,9 @@
                    required aria-describedby="email-error">
             <p class="field__error" id="email-error" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="field field--wide">
             <label for="message">메시지</label>
-            <textarea id="message" name="message" rows="5" placeholder="내용을 입력하세요 (10자 이상)"
+            <textarea id="message" name="message" rows="4" placeholder="내용을 입력하세요 (10자 이상)"
                       maxlength="2000" required aria-describedby="message-error"></textarea>
             <p class="field__error" id="message-error" aria-live="polite"></p>
           </div>
@@ -400,6 +453,7 @@
           </button>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
+        </div>
       </div>
     </section>
   </main>
