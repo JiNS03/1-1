@@ -1,0 +1,34 @@
+/**
+ * 앱 설정값. README에 적은 기준값은 모두 여기서만 바꾼다.
+ */
+export const CONFIG = Object.freeze({
+  github: Object.freeze({
+    user: "JiNS03",
+    hiddenRepos: Object.freeze(["test", "test_01", "HelloCodespace"]), // 연습용 저장소
+    timeoutMs: 8000, // 응답이 이보다 늦으면 실패로 처리
+    cacheTtlMs: 10 * 60 * 1000, // 같은 탭에서 10분 동안은 다시 호출하지 않음 (시간당 60회 제한 대비)
+  }),
+  scroll: Object.freeze({
+    navY: 60, // 이 값 이상 스크롤 → 네비게이션 배경 변경
+    topButtonY: 300, // 이 값 이상 스크롤 → 맨 위로 버튼 표시
+    revealThreshold: 0.2, // Intersection Observer 임계값
+  }),
+  theme: Object.freeze({
+    storageKey: "theme",
+  }),
+  contact: Object.freeze({
+    // Formspree 폼 주소 (예: https://formspree.io/f/xxxxxxx). 비어 있으면 실제 전송 없이 검증만 한다.
+    endpoint: "",
+    messageMinLength: 10,
+  }),
+  typing: Object.freeze({
+    phrases: Object.freeze([
+      "컴퓨터정보보안을 공부합니다",
+      "Python과 웹으로 만들어 봅니다",
+      "직접 만들면서 배웁니다",
+    ]),
+    typeDelay: 110,
+    deleteDelay: 45,
+    holdDelay: 1800,
+  }),
+});

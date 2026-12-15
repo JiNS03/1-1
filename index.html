@@ -3,23 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="우송대학교 컴퓨터정보보안전공 JiNS의 포트폴리오">
   <title>JiNS | Portfolio</title>
+  <meta name="description" content="우송대학교 컴퓨터정보보안전공 JiNS의 포트폴리오. GitHub 프로젝트와 Codyssey 미션 기록.">
+  <meta name="author" content="JiNS">
+  <meta name="theme-color" content="#2f6bff">
+
+  <!-- 링크 공유 미리보기 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JiNS | Portfolio">
+  <meta property="og:description" content="우송대학교 컴퓨터정보보안전공 JiNS의 포트폴리오">
+  <meta property="og:url" content="https://jins03.github.io/1-1/">
+
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- 허용된 외부 리소스: Google Fonts, Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <noscript><link rel="stylesheet" href="css/noscript.css"></noscript>
+
+  <!-- ES 모듈은 기본적으로 defer로 동작한다 (HTML을 다 읽은 뒤 실행) -->
+  <script type="module" src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-  <!-- 헤더: 로고(왼쪽) + 메뉴(오른쪽), Flexbox -->
+  <!-- ===================== 헤더 / 네비게이션 ===================== -->
   <header class="site-header" id="site-header">
     <nav class="nav container" aria-label="주요 메뉴">
-      <a class="nav__logo" href="#hero">JiNS<span>.</span></a>
+      <a class="nav__logo" href="#hero" aria-label="맨 위로">JiNS<span>.</span></a>
 
       <ul class="nav__menu" id="nav-menu">
         <li><a class="nav__link" href="#about">About</a></li>
@@ -29,7 +44,7 @@
       </ul>
 
       <div class="nav__actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 전환">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
           <i class="fa-solid fa-moon" aria-hidden="true"></i>
         </button>
         <button class="icon-btn nav__burger" id="nav-burger" type="button"
@@ -43,33 +58,32 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- ===================== Hero ===================== -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero__glow hero__glow--a" aria-hidden="true"></div>
       <div class="hero__glow hero__glow--b" aria-hidden="true"></div>
-      <div class="container hero__grid">
-      <div class="hero__inner">
-        <p class="hero__eyebrow"><span class="hero__badge">CS Student</span> Hello, World!</p>
-        <h1 class="hero__title" id="hero-title">
-          안녕하세요,<br><strong>JiNS</strong>입니다.
-        </h1>
-        <p class="hero__typing" aria-live="polite">
-          <span class="hero__prompt" aria-hidden="true">&gt;</span>
-          <span id="typing-text">컴퓨터정보보안을 공부합니다</span><span class="hero__cursor" aria-hidden="true"></span>
-        </p>
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
-          <a class="btn btn--ghost" href="#contact">연락하기</a>
-        </div>
-      </div>
 
-      <!-- 터미널 카드: 실제 프로필 정보를 코드처럼 표시 -->
-      <figure class="terminal" aria-label="터미널 형태의 프로필 요약">
-        <div class="terminal__bar" aria-hidden="true">
-          <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-          <span class="terminal__title">jins@portfolio: ~</span>
+      <div class="container hero__grid">
+        <div class="hero__inner">
+          <p class="hero__eyebrow"><span class="badge hero__badge">CS Student</span> Hello, World!</p>
+          <h1 class="hero__title" id="hero-title">안녕하세요,<br><strong>JiNS</strong>입니다.</h1>
+          <p class="hero__typing">
+            <span class="hero__prompt" aria-hidden="true">&gt;</span>
+            <span id="typing-text">컴퓨터정보보안을 공부합니다</span><span class="hero__cursor" aria-hidden="true"></span>
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
+            <a class="btn btn--ghost" href="#contact">연락하기</a>
+          </div>
         </div>
-        <pre class="terminal__body"><code><span class="t-prompt">$</span> whoami
+
+        <!-- 실제 프로필 정보를 터미널 출력처럼 표시 -->
+        <figure class="terminal" aria-label="터미널 형태의 프로필 요약">
+          <div class="terminal__bar" aria-hidden="true">
+            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+            <span class="terminal__title">jins@portfolio: ~</span>
+          </div>
+          <pre class="terminal__body"><code><span class="t-prompt">$</span> whoami
 <span class="t-out">jins</span>
 
 <span class="t-prompt">$</span> cat profile.json
@@ -82,48 +96,47 @@
 
 <span class="t-prompt">$</span> gh repo list --public | wc -l
 <span class="t-out" id="terminal-repos">loading...</span><span class="terminal__cursor" aria-hidden="true"></span></code></pre>
-      </figure>
+        </figure>
       </div>
     </section>
 
-    <!-- GitHub 통계: API 데이터로 계산 -->
+    <!-- ===================== GitHub 통계 (API 데이터로 계산) ===================== -->
     <section class="stats" aria-label="GitHub 활동 요약">
       <div class="container stats__grid">
-        <article class="stat reveal">
+        <article class="stat card card--hover reveal">
           <i class="fa-brands fa-github" aria-hidden="true"></i>
           <p class="stat__num" data-stat="repos">-</p>
           <p class="stat__label">공개 저장소</p>
         </article>
-        <article class="stat reveal">
+        <article class="stat card card--hover reveal">
           <i class="fa-solid fa-code" aria-hidden="true"></i>
           <p class="stat__num" data-stat="languages">-</p>
           <p class="stat__label">사용 언어</p>
         </article>
-        <article class="stat reveal">
+        <article class="stat card card--hover reveal">
           <i class="fa-solid fa-flag-checkered" aria-hidden="true"></i>
           <p class="stat__num" data-stat="missions">-</p>
           <p class="stat__label">Codyssey 미션</p>
         </article>
-        <article class="stat reveal">
+        <article class="stat card card--hover reveal">
           <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
           <p class="stat__num" data-stat="recent">-</p>
-          <p class="stat__label">마지막 커밋</p>
+          <p class="stat__label">마지막 업데이트</p>
         </article>
       </div>
     </section>
 
-    <!-- About -->
+    <!-- ===================== About ===================== -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
         <h2 class="section__title reveal" id="about-title"><span>01.</span> About</h2>
+
         <div class="about">
           <figure class="about__avatar reveal">
             <img src="images/avatar.svg" alt="안경을 쓰고 노트북 앞에 있는 JiNS의 아바타 일러스트" width="240" height="240">
           </figure>
           <div class="about__body reveal">
-            <p class="about__lead">
-              우송대학교 <strong>컴퓨터정보보안전공 3학년</strong> JiNS입니다.
-            </p>
+            <p class="about__lead">우송대학교 <strong>컴퓨터정보보안전공 3학년</strong> JiNS입니다.</p>
             <p>
               웹, 파이썬, 인공지능, 안드로이드 앱까지 여러 분야를 직접 만들어 보며 배우고 있습니다.
               만든 과정과 결과는 GitHub에 기록합니다.
@@ -137,22 +150,23 @@
           </div>
         </div>
 
-        <!-- Codyssey 미션 타임라인: 저장소 설명에 'Codyssey'가 있는 저장소로 자동 생성 -->
-        <div class="journey reveal">
-          <h3 class="journey__title"><i class="fa-solid fa-route" aria-hidden="true"></i> Codyssey Journey</h3>
+        <!-- 저장소 설명에 'Codyssey'가 있는 저장소로 자동 생성 -->
+        <article class="journey card reveal" aria-labelledby="journey-title">
+          <h3 class="journey__title" id="journey-title"><i class="fa-solid fa-route" aria-hidden="true"></i> Codyssey Journey</h3>
           <ol class="timeline" id="timeline">
             <li class="timeline__placeholder">미션 기록을 불러오는 중...</li>
           </ol>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- Skills -->
+    <!-- ===================== Skills ===================== -->
     <section class="section section--alt" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <h2 class="section__title reveal" id="skills-title"><span>02.</span> Skills</h2>
+
         <div class="skills">
-          <article class="skill-card reveal">
+          <article class="skill-card card card--hover reveal">
             <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Language</h3>
             <ul class="chips">
               <li><i class="fa-brands fa-python" aria-hidden="true"></i>Python</li>
@@ -162,7 +176,7 @@
               <li><i class="fa-brands fa-microsoft" aria-hidden="true"></i>C#</li>
             </ul>
           </article>
-          <article class="skill-card reveal">
+          <article class="skill-card card card--hover reveal">
             <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> AI · Data</h3>
             <ul class="chips">
               <li><i class="fa-solid fa-fire" aria-hidden="true"></i>PyTorch</li>
@@ -171,7 +185,7 @@
               <li><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Matplotlib</li>
             </ul>
           </article>
-          <article class="skill-card reveal">
+          <article class="skill-card card card--hover reveal">
             <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Tools</h3>
             <ul class="chips">
               <li><i class="fa-brands fa-git-alt" aria-hidden="true"></i>Git / GitHub</li>
@@ -180,7 +194,7 @@
               <li><i class="fa-solid fa-code" aria-hidden="true"></i>VS Code</li>
             </ul>
           </article>
-          <article class="skill-card reveal">
+          <article class="skill-card card card--hover reveal">
             <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Interest</h3>
             <ul class="chips">
               <li><i class="fa-solid fa-lock" aria-hidden="true"></i>정보보안</li>
@@ -193,42 +207,48 @@
       </div>
     </section>
 
-    <!-- Projects: GitHub API -->
+    <!-- ===================== Projects (GitHub API) ===================== -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <h2 class="section__title reveal" id="projects-title"><span>03.</span> Projects</h2>
         <p class="section__desc reveal">GitHub 공개 저장소를 API로 불러옵니다.</p>
 
         <div class="filters" id="project-filters" role="group" aria-label="언어별 필터"></div>
+        <p class="section__desc" id="projects-notice" role="status" hidden></p>
 
         <!-- 상태(loading / success / error / empty)에 따라 JS가 내용을 바꿔 그린다 -->
-        <div class="projects" id="projects-view" aria-live="polite" aria-busy="true"></div>
+        <div class="projects" id="projects-view" aria-live="polite" aria-busy="true">
+          <noscript>
+            <p>JavaScript를 켜면 GitHub 프로젝트 목록이 표시됩니다.
+              <a href="https://github.com/JiNS03?tab=repositories">GitHub에서 보기</a></p>
+          </noscript>
+        </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- ===================== Contact ===================== -->
     <section class="section section--alt" id="contact" aria-labelledby="contact-title">
       <div class="container">
         <h2 class="section__title reveal" id="contact-title"><span>04.</span> Contact</h2>
         <p class="section__desc reveal">궁금한 점이나 하고 싶은 이야기가 있다면 편하게 남겨 주세요.</p>
 
-        <form class="contact-form reveal" id="contact-form" novalidate>
+        <form class="contact-form card reveal" id="contact-form" novalidate>
           <div class="field">
             <label for="name">이름</label>
             <input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동"
-                   aria-describedby="name-error">
+                   maxlength="30" required aria-describedby="name-error">
             <p class="field__error" id="name-error" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="email">이메일</label>
             <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com"
-                   aria-describedby="email-error">
+                   required aria-describedby="email-error">
             <p class="field__error" id="email-error" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="message">메시지</label>
-            <textarea id="message" name="message" rows="5" placeholder="내용을 입력하세요"
-                      aria-describedby="message-error"></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="내용을 입력하세요 (10자 이상)"
+                      maxlength="2000" required aria-describedby="message-error"></textarea>
             <p class="field__error" id="message-error" aria-live="polite"></p>
           </div>
           <button class="btn btn--primary contact-form__submit" type="submit" id="contact-submit">
@@ -240,12 +260,13 @@
     </section>
   </main>
 
+  <!-- ===================== Footer ===================== -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p>&copy; <span id="year">2026</span> JiNS. All rights reserved.</p>
       <ul class="social">
         <li>
-          <a href="https://github.com/JiNS03" target="_blank" rel="noopener" aria-label="GitHub">
+          <a href="https://github.com/JiNS03" target="_blank" rel="noopener noreferrer" aria-label="GitHub (새 창)">
             <i class="fa-brands fa-github" aria-hidden="true"></i>
           </a>
         </li>
