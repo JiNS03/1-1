@@ -46,14 +46,35 @@
 
 ## 폴더 구조
 
+역할마다 파일을 나눴습니다. 한 파일은 한 가지 일만 합니다.
+
 ```
 1-1/
-├── index.html        # 메인 페이지 (Hero · About · Skills · Projects · Contact · Footer)
-├── css/style.css     # 디자인 토큰, 레이아웃, 반응형, 다크 모드
-├── js/main.js        # 상태(state) + 이벤트 + 렌더 함수
-├── images/           # 아바타, 파비콘 (SVG)
-└── docs/             # README 스크린샷
+├── index.html              # 시맨틱 마크업 (Hero · About · Skills · Projects · Contact · Footer)
+├── css/
+│   ├── style.css           # 진입점: 아래 파일을 순서대로 @import
+│   ├── tokens.css          # CSS 변수 (라이트 / [data-theme="dark"] / 언어 색)
+│   ├── base.css            # 리셋, 접근성, 공용 애니메이션
+│   ├── components.css      # 재사용 조각: .card .btn .chips .badge .status .field
+│   ├── layout.css          # 컨테이너, 헤더·네비(Flex), 섹션 틀, 푸터
+│   ├── sections/           # 섹션별 스타일 (hero, stats, about, skills, projects, contact)
+│   └── noscript.css        # JS가 꺼졌을 때 대체 스타일
+├── js/
+│   ├── main.js             # 진입점: store 생성 → 기능 초기화
+│   ├── config.js           # 기준값 (60px, 300px, 0.2, 캐시 10분 ...)
+│   ├── state.js            # 앱 상태의 초기 모양
+│   ├── core/               # store (상태 관리), DOM 도우미
+│   ├── api/                # GitHub · 폼 전송: 네트워크만 담당
+│   ├── domain/             # 데이터 가공 · 유효성 검사: 순수 함수 (테스트 대상)
+│   ├── components/         # HTML 템플릿 함수 (카드, 필터, 상태 화면, 타임라인)
+│   ├── features/           # 이벤트 → 상태 → 렌더를 잇는 기능 단위
+│   └── utils/              # 날짜 포맷, 안전한 저장소, HTML 이스케이프
+├── tests/                  # Node 내장 테스트 (node --test)
+├── images/ · docs/         # 아바타·파비콘 / README 스크린샷
+└── package.json            # npm test 스크립트만 (외부 라이브러리 없음)
 ```
+
+**의존 방향은 한쪽으로만 흐릅니다.** `features` → `components` · `domain` · `api` → `utils` 순서입니다. `domain`과 `utils`는 DOM을 모르기 때문에 브라우저 없이 테스트할 수 있습니다.
 
 ## 설계 기준
 
@@ -66,18 +87,41 @@
 | 맨 위로 버튼 | 스크롤 **300px** 이상 |
 | 스크롤 애니메이션 | Intersection Observer **threshold 0.2** |
 | 다크 모드 저장 | `localStorage`의 `theme` 키 |
+| CSS 불러오는 순서 | 토큰 → 기본 → 컴포넌트 → 레이아웃 → 섹션. 일반 규칙을 먼저 두고, 구체적인 규칙이 뒤에서 덮어씁니다 |
 
 ## 상태 → 렌더링 흐름
 
-`js/main.js`의 `state` 객체 하나에 화면 상태를 모으고, 이벤트가 상태를 바꾸면 해당 `render` 함수가 DOM을 다시 그립니다.
+`js/core/store.js`의 작은 store 하나가 상태를 관리합니다. React의 상태 → 렌더링 흐름을 단순하게 만든 형태입니다.
 
-| 이벤트 | 상태 변경 | 화면 업데이트 |
+```
+이벤트 ──▶ updateSlice(store, "projects", {...}) ──▶ 구독자에게 알림 ──▶ watch()가 바뀐 조각만 다시 그림
+```
+
+- 상태는 항상 새 객체로 바꿉니다(불변 업데이트). 그래서 `===` 비교만으로 어떤 조각이 바뀌었는지 알 수 있습니다.
+- `watch(store, 선택, 렌더)`는 선택한 값이 바뀔 때만 렌더를 호출합니다. 예를 들어 필터를 눌러도 통계 숫자 애니메이션은 다시 돌지 않습니다.
+
+| 이벤트 | 상태 변경 | 화면 업데이트 (파일) |
 |---|---|---|
-| 테마 버튼 `click` | `state.theme` + localStorage 저장 | `renderTheme()` → `<html data-theme>`와 아이콘 변경 |
-| 페이지 로드 / 재시도 `click` | `state.projects.status`: loading → success / empty / error | `renderProjects()` → 스피너 · 카드 · 에러 + 재시도 · 빈 메시지<br>같은 데이터로 GitHub 통계(숫자 카운트업), Codyssey 타임라인, 터미널 저장소 수도 함께 갱신 |
-| 폼 `input` / `blur` / `submit` | `state.form.errors`, `touched`, `status` | `renderField()`, `renderFormStatus()` → 에러 문구 표시·숨김, 성공 메시지 |
-| 필터 버튼 `click` | `state.projects.filter` | `renderProjects()` → 해당 언어 카드만 표시 |
-| 햄버거 `click` | `state.menuOpen` | `renderMenu()` → `classList.toggle('active')` |
+| 테마 버튼 `click` | `theme.mode` + localStorage 저장 | `<html data-theme>`, 아이콘 (`features/theme.js`) |
+| 페이지 로드 / 재시도 `click` | `projects.status`: loading → success · empty · error | 스피너 · 카드 · 에러 + 재시도 · 빈 메시지 (`features/projects.js`)<br>같은 데이터로 통계 · 타임라인 · 터미널 숫자 갱신 (`features/githubSummary.js`) |
+| 필터 버튼 `click` | `projects.filter` | 해당 언어 카드만 (`features/projects.js`) |
+| 폼 `input` / `blur` / `submit` | `contact.values` · `touched` · `errors` · `status` | 필드별 에러 표시·숨김, 전송 상태 (`features/contactForm.js`) |
+| 햄버거 `click` / `Esc` / 바깥 클릭 | `ui.menuOpen` | `classList.toggle('active')`, `aria-expanded` (`features/navigation.js`) |
+
+## 안정성 처리
+
+| 상황 | 처리 |
+|---|---|
+| API 요청 한도 (403/429) | 에러 화면에 한도가 풀리는 시각을 안내하고 재시도 버튼을 표시 |
+| 응답 지연 | `AbortController`로 8초 뒤 중단하고 에러 화면 표시 |
+| 네트워크 끊김 · 잘못된 응답 | 에러 종류(`network` · `parse` · `http` · `not-found`)별로 다른 문구 |
+| 반복 새로고침 | 같은 탭에서는 10분 동안 sessionStorage 캐시를 사용해 API를 다시 부르지 않음 |
+| 요청 실패 + 이전 데이터 있음 | 이전 목록을 보여 주고 "저장한 목록을 보여 줍니다" 안내 |
+| 재시도 연타 | 마지막 요청 결과만 반영 (요청 번호 비교) |
+| 외부 문자열 (저장소 설명 등) | `escapeHTML`로 이스케이프, 링크는 `http(s)`만 허용 (XSS 방지) |
+| 저장소 사용 불가 (사생활 보호 모드) | localStorage 접근 실패를 잡아 기능은 그대로 동작 |
+| 기능 하나가 실패 | `main.js`에서 기능별로 따로 초기화해, 다른 기능은 계속 동작 |
+| JavaScript 꺼짐 | `noscript.css`로 내용은 모두 보이고, 프로젝트는 GitHub 링크로 안내 |
 
 ## 화면 구성 포인트
 
@@ -90,7 +134,7 @@
 
 - [x] 시맨틱 마크업, 6개 섹션, 앵커 네비게이션, 이미지 `alt`, `label for`–`id` 연결
 - [x] `:root` 변수 + `[data-theme="dark"]` 변수, hover · transition · box-shadow
-- [x] `defer` 연결, `const`/`let`만 사용, `onclick` · 인라인 `style` 없음
+- [x] `<script type="module" defer>` 연결, `const`/`let`만 사용, `onclick` · 인라인 `style` 없음
 - [x] 햄버거 메뉴, 부드러운 스크롤, 맨 위로 버튼, 네비게이션 배경 변경, 스크롤 애니메이션
 - [x] 다크 모드 + localStorage 유지
 - [x] 폼 검증 (필수값, 이메일 형식, 메시지 10자 이상), 필드 아래 에러 문구, `preventDefault` 후 성공 메시지
@@ -104,18 +148,27 @@
 - [x] 🎁 **언어별 필터**: 저장소 언어로 버튼을 자동 생성하고 `filter()`로 표시
 - [x] 🎁 **타이핑 효과**: Hero 문구가 한 글자씩 써지고 지워짐
 - [x] 🎁 **시스템 다크 모드 감지**: 저장된 설정이 없으면 `prefers-color-scheme`를 따름
-- [ ] 🎁 **폼 실제 전송**: Formspree 연동 코드 완료. `CONFIG.formEndpoint`에 폼 주소를 넣으면 실제 전송 (지금은 비어 있어 "입력 확인" 메시지만 표시)
+- [ ] 🎁 **폼 실제 전송**: Formspree 연동 코드 완료 (`js/api/contact.js`). `js/config.js`의 `contact.endpoint`에 폼 주소를 넣으면 실제로 전송합니다. 지금은 비어 있어 "입력 확인" 메시지만 표시합니다.
 
-## 동작 확인
+## 테스트
 
-Playwright로 실제 Chrome에서 기능 33개를 자동 점검했습니다. 결과는 **33/33 통과**입니다.
+| 종류 | 대상 | 결과 |
+|---|---|---|
+| 단위 테스트 (`npm test`, Node 내장 `node:test`) | store, 프로젝트 가공·정렬·통계, 폼 검증, GitHub 에러 분류·시간 초과, 이스케이프 | **28 / 28 통과** |
+| 브라우저 E2E (Playwright + Chrome) | 모든 인터랙션, 반응형, 다크 모드 유지, API 상태 7종 (로딩 · 403 · 500 → 재시도 · 빈 배열 · 네트워크 오류 · 이전 데이터 대체 · 캐시 재사용) | **36 / 36 통과** |
 
-- 확인한 기능: 카드 렌더링, 필터, 햄버거 열기·닫기, 60px / 300px 스크롤 기준, 부드러운 스크롤, reveal, 폼 검증 4종, 다크 모드 새로고침 유지, 시스템 다크 감지, 모바일 가로 스크롤 없음
-- 로딩 · 403 · 500 → 재시도 · 빈 배열 · 네트워크 오류 상태는 API 응답을 가짜로 바꿔(mock) 확인했습니다.
+구조를 나누는 과정에서 생긴 버그 3개를 배포 전에 테스트로 잡았습니다.
+
+- 미션명에 `-`가 들어간 `E1-1`의 설명 요약이 잘리지 않음 (단위 테스트)
+- 실행 환경의 정렬 규칙에 따라 "기타" 필터 위치가 바뀜 (단위 테스트)
+- CSS 파일 순서 때문에 데스크톱에서 햄버거 버튼이 다시 보임 (E2E)
 
 ## 실행 방법
 
 1. VS Code로 폴더를 열고 `index.html`에서 **Open with Live Server**를 실행합니다.
 2. 브라우저에서 `http://127.0.0.1:5500` 으로 접속합니다.
+3. 테스트: `npm test` (Node 22 이상)
+
+> ES 모듈을 사용하므로 `index.html`을 더블클릭(`file://`)해서 열면 동작하지 않습니다. 반드시 Live Server 같은 로컬 서버로 여세요.
 
 > GitHub API는 인증 없이 시간당 60회까지만 호출할 수 있습니다. 짧은 시간에 새로고침을 반복하면 에러 화면이 나옵니다.
