@@ -1,0 +1,104 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  normalizeRepo,
+  selectVisibleRepos,
+  filterByLanguage,
+  languageOptions,
+  computeStats,
+  summarize,
+  codysseyTimeline,
+  ALL,
+  NO_LANGUAGE,
+} from "../js/domain/projects.js";
+
+const repo = (overrides = {}) => ({
+  name: "demo",
+  description: null,
+  language: "Python",
+  stargazers_count: 0,
+  html_url: "https://github.com/JiNS03/demo",
+  pushed_at: "2026-11-01T00:00:00Z",
+  created_at: "2026-10-01T00:00:00Z",
+  fork: false,
+  archived: false,
+  ...overrides,
+});
+
+test("normalizeRepo: 필요한 값만 꺼내고 빈 값은 기본값으로", () => {
+  const item = normalizeRepo(repo({ description: "  Codyssey E1-1: 설명  ", language: null }));
+  assert.equal(item.description, "Codyssey E1-1: 설명");
+  assert.equal(item.language, NO_LANGUAGE);
+  assert.equal(item.isCodyssey, true);
+  assert.equal(item.url, "https://github.com/JiNS03/demo");
+  assert.equal("fork" in item, false);
+});
+
+test("selectVisibleRepos: 포크 · 보관 · 숨김 저장소 제외", () => {
+  const items = selectVisibleRepos(
+    [repo({ name: "a" }), repo({ name: "b", fork: true }), repo({ name: "c", archived: true }), repo({ name: "test" })],
+    ["test"]
+  );
+  assert.deepEqual(items.map((i) => i.name), ["a"]);
+});
+
+test("selectVisibleRepos: 설명 있는 저장소가 먼저, 그다음 최근 업데이트 순", () => {
+  const items = selectVisibleRepos([
+    repo({ name: "old-no-desc", pushed_at: "2026-01-01T00:00:00Z" }),
+    repo({ name: "new-no-desc", pushed_at: "2026-12-01T00:00:00Z" }),
+    repo({ name: "old-desc", description: "x", pushed_at: "2026-02-01T00:00:00Z" }),
+    repo({ name: "new-desc", description: "y", pushed_at: "2026-11-01T00:00:00Z" }),
+  ]);
+  assert.deepEqual(items.map((i) => i.name), ["new-desc", "old-desc", "new-no-desc", "old-no-desc"]);
+});
+
+test("filterByLanguage / languageOptions", () => {
+  const items = selectVisibleRepos([
+    repo({ name: "p1" }),
+    repo({ name: "p2" }),
+    repo({ name: "js", language: "JavaScript" }),
+    repo({ name: "none", language: null }),
+  ]);
+  assert.equal(filterByLanguage(items, ALL).length, 4);
+  assert.deepEqual(filterByLanguage(items, "Python").map((i) => i.name).sort(), ["p1", "p2"]);
+  assert.deepEqual(filterByLanguage(items, "Go"), []);
+
+  const options = languageOptions(items);
+  assert.deepEqual(options[0], { language: ALL, count: 4 });
+  assert.deepEqual(
+    options.slice(1).map(({ language, count }) => `${language}:${count}`),
+    ["JavaScript:1", "Python:2", "기타:1"]
+  );
+});
+
+test("computeStats: 언어 수에서 '기타'는 제외, 가장 최근 업데이트", () => {
+  const items = selectVisibleRepos([
+    repo({ name: "a", description: "Codyssey E1-1: x", pushed_at: "2026-11-03T00:00:00Z" }),
+    repo({ name: "b", language: "JavaScript", pushed_at: "2026-12-15T00:00:00Z" }),
+    repo({ name: "c", language: null }),
+  ]);
+  assert.deepEqual(computeStats(items), {
+    repos: 3,
+    languages: 2,
+    missions: 1,
+    lastPushedAt: "2026-12-15T00:00:00Z",
+  });
+  assert.deepEqual(computeStats([]), { repos: 0, languages: 0, missions: 0, lastPushedAt: null });
+});
+
+test("summarize: 'Codyssey 미션명:' 또는 ' - ' 앞부분 제거", () => {
+  assert.equal(summarize("Codyssey E1-3: AI 계산기"), "AI 계산기");
+  assert.equal(summarize("Codyssey E1-2 - Python 퀴즈 게임"), "Python 퀴즈 게임");
+  assert.equal(summarize("일반 설명: 콜론 포함"), "일반 설명: 콜론 포함");
+});
+
+test("codysseyTimeline: Codyssey 저장소만, 만든 날짜순", () => {
+  const items = selectVisibleRepos([
+    repo({ name: "E1-2", description: "Codyssey E1-2 - 퀴즈", created_at: "2026-11-10T00:00:00Z" }),
+    repo({ name: "other", description: "개인 프로젝트" }),
+    repo({ name: "e1-1", description: "Codyssey E1-1: 워크스테이션", created_at: "2026-11-03T00:00:00Z" }),
+  ]);
+  const timeline = codysseyTimeline(items);
+  assert.deepEqual(timeline.map((t) => t.name), ["e1-1", "E1-2"]);
+  assert.equal(timeline[0].summary, "워크스테이션");
+});
