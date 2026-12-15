@@ -44,15 +44,28 @@ const initReveal = () => {
     return;
   }
 
+  const { revealThreshold } = CONFIG.scroll;
+
+  /**
+   * 보이는 비율(ratio)이 기준(0.2) 이상이면 표시.
+   * 단, 화면보다 훨씬 긴 요소(예: 모바일의 Journey)는 비율이 0.2에 영영 못 미치므로
+   * 화면 높이의 0.2 이상을 차지해도 표시한다.
+   */
+  const isRevealed = ({ isIntersecting, intersectionRatio, intersectionRect, rootBounds }) =>
+    isIntersecting &&
+    (intersectionRatio >= revealThreshold ||
+      (rootBounds !== null && intersectionRect.height >= rootBounds.height * revealThreshold));
+
   const observer = new IntersectionObserver(
     (entries) => {
-      entries.forEach(({ isIntersecting, target }) => {
-        if (!isIntersecting) return;
-        target.classList.add("visible");
-        observer.unobserve(target); // 한 번 나타나면 관찰 종료
+      entries.forEach((entry) => {
+        if (!isRevealed(entry)) return;
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target); // 한 번 나타나면 관찰 종료
       });
     },
-    { threshold: CONFIG.scroll.revealThreshold }
+    // 여러 지점에서 다시 검사해야 긴 요소도 위 조건을 확인할 수 있다
+    { threshold: [0, 0.05, 0.1, revealThreshold / 2, revealThreshold] }
   );
   targets.forEach((el) => observer.observe(el));
 };

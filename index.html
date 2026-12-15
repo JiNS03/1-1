@@ -37,10 +37,11 @@
       <a class="nav__logo" href="#hero" aria-label="맨 위로">JiNS<span>.</span></a>
 
       <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="#about">About</a></li>
-        <li><a class="nav__link" href="#skills">Skills</a></li>
-        <li><a class="nav__link" href="#projects">Projects</a></li>
-        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li><a class="nav__link" href="#about">소개</a></li>
+        <li><a class="nav__link" href="#featured">대표작</a></li>
+        <li><a class="nav__link" href="#skills">기술</a></li>
+        <li><a class="nav__link" href="#projects">프로젝트</a></li>
+        <li><a class="nav__link" href="#contact">연락</a></li>
       </ul>
 
       <div class="nav__actions">
@@ -150,20 +151,151 @@
           </div>
         </div>
 
-        <!-- 저장소 설명에 'Codyssey'가 있는 저장소로 자동 생성 -->
-        <article class="journey card reveal" aria-labelledby="journey-title">
-          <h3 class="journey__title" id="journey-title"><i class="fa-solid fa-route" aria-hidden="true"></i> Codyssey Journey</h3>
-          <ol class="timeline" id="timeline">
-            <li class="timeline__placeholder">미션 기록을 불러오는 중...</li>
-          </ol>
+        <!-- data/journey.json(단계 · 태그) + GitHub 데이터(날짜 · 설명)로 JS가 그린다 -->
+        <article class="journey reveal" id="journey" aria-label="Codyssey Journey">
+          <p class="journey__message">미션 기록을 불러오는 중...</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 대표작 (Featured) ===================== -->
+    <section class="section section--alt" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="featured-title"><span>02.</span> Featured</h2>
+        <p class="section__desc reveal">가장 깊게 파고든 두 프로젝트입니다.</p>
+
+        <!-- CareBridge -->
+        <article class="showcase card reveal" aria-labelledby="carebridge-title">
+          <div class="showcase__visual showcase__visual--carebridge" aria-hidden="true">
+            <p class="showcase__visual-label">한눈에 보는 숫자</p>
+            <dl class="metric-grid">
+              <div class="metric"><dt>초안 정확도</dt><dd>88.9<small>%</small></dd></div>
+              <div class="metric"><dt>지어낸 내용</dt><dd>0<small>건</small></dd></div>
+              <div class="metric"><dt>AI 사용량 절감</dt><dd>47<small>%</small></dd></div>
+              <div class="metric"><dt>자동 테스트</dt><dd>919<small>개</small></dd></div>
+            </dl>
+            <ol class="flow">
+              <li>모국어로 말하기</li>
+              <li>받아쓰기</li>
+              <li>AI 기록 초안</li>
+              <li>작성자 확인</li>
+              <li>관리자 승인</li>
+              <li>서식 PDF</li>
+            </ol>
+          </div>
+
+          <div class="showcase__content">
+            <p class="showcase__eyebrow">Codyssey Final Project · 6인 팀 · 약 5주</p>
+            <h3 class="showcase__title" id="carebridge-title">CareBridge <span>케어브릿지</span></h3>
+            <p class="showcase__tagline">말로 남긴 돌봄, 한국어 기록으로 잇다</p>
+            <p class="showcase__award"><i class="fa-solid fa-trophy" aria-hidden="true"></i> 대전 코디세이 AI 네이티브 1기 최우수상 (대전광역시장상)</p>
+
+            <dl class="showcase__story">
+              <div>
+                <dt>문제</dt>
+                <dd>외국인 요양보호사는 말은 통해도, 돌봄 기록을 정해진 용어와 서식에 맞춘 한국어 문장으로 쓰기 어렵습니다.</dd>
+              </div>
+              <div>
+                <dt>해결</dt>
+                <dd>모국어로 말하면 AI가 9개 항목의 한국어 기록 초안을 만들고, 작성자와 관리자가 확인·승인해 국가 서식 PDF로 남깁니다.
+                  AI가 애매하면 '확인 필요'를 남기고, 사람이 모두 처리해야 승인됩니다.</dd>
+              </div>
+            </dl>
+
+            <h4 class="showcase__subhead">맡은 일 <small>(QA · 백엔드 안정성)</small></h4>
+            <ul class="showcase__list">
+              <li>AI 초안 검증 도구(<code>validate_draft</code>) 구현과 테스트, 시연 테스트 계획 작성</li>
+              <li>AI · 번역 API 호출 제한과 보안 헤더 등 보안 강화</li>
+              <li>녹음 재처리 · 새로고침 복구 같은 실패 상황 처리</li>
+              <li>중국어 · 몽골어 · 영어 화면 문구와 번역 품질 정리</li>
+            </ul>
+
+            <ul class="chips chips--sm showcase__stack" aria-label="사용 기술">
+              <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Claude Agent</li><li>Groq Whisper</li><li>RAG</li><li>Vercel</li>
+            </ul>
+
+            <div class="showcase__links">
+              <a class="btn btn--primary btn--sm" href="https://carebridge-booth.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 체험 사이트
+              </a>
+              <a class="btn btn--ghost btn--sm" href="https://youtu.be/1nv4bjpkDQ8" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i> 시연 영상
+              </a>
+              <a class="btn btn--ghost btn--sm" href="https://github.com/2dion/CareBridge" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Naru -->
+        <article class="showcase showcase--reverse card reveal" aria-labelledby="naru-title">
+          <figure class="showcase__visual showcase__visual--naru">
+            <div class="phone" aria-hidden="true">
+              <div class="phone__notch"></div>
+              <div class="phone__screen">
+                <p class="phone__time">08:12</p>
+                <div class="widget">
+                  <p class="widget__title"><i class="fa-solid fa-star"></i> 즐겨찾기</p>
+                  <div class="widget__row"><span class="widget__line widget__line--subway">1</span><span>정류장 · 역</span><b>2분</b></div>
+                  <div class="widget__row"><span class="widget__line widget__line--bus">B</span><span>버스 번호</span><b>5분</b></div>
+                  <div class="widget__row"><span class="widget__line widget__line--bus">B</span><span>버스 번호</span><b>11분</b></div>
+                </div>
+                <div class="phone__apps">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="showcase__caption">홈 화면 위젯을 단순화한 그림</figcaption>
+          </figure>
+
+          <div class="showcase__content">
+            <p class="showcase__eyebrow">개인 프로젝트 · Android · 2026.12</p>
+            <h3 class="showcase__title" id="naru-title">나루 <span>Naru</span></h3>
+            <p class="showcase__tagline">대전 지하철 · 버스를 한눈에</p>
+
+            <dl class="showcase__story">
+              <div>
+                <dt>문제</dt>
+                <dd>대전에서 버스 · 지하철 시간을 보려면 매번 역을 다시 찾고, 버튼을 눌러야 시간이 바뀌고, 광고가 화면을 가렸습니다.</dd>
+              </div>
+              <div>
+                <dt>목표</dt>
+                <dd>"앱을 열지 않고 위젯만 보고 탈 수 있게." 열자마자 보이는 즐겨찾기와 홈 화면 위젯, 앱 안에서 끝나는 길찾기를 만들었습니다.</dd>
+              </div>
+            </dl>
+
+            <h4 class="showcase__subhead">주요 기능</h4>
+            <ul class="feature-grid">
+              <li><i class="fa-solid fa-star" aria-hidden="true"></i><b>즐겨찾기</b><span>남은 시간이 실시간으로 줄어듦</span></li>
+              <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><b>홈 화면 위젯</b><span>크기 · 배경 · 글자색 직접 설정</span></li>
+              <li><i class="fa-solid fa-route" aria-hidden="true"></i><b>길찾기</b><span>휴대폰 안에서 경로 계산 (RAPTOR)</span></li>
+              <li><i class="fa-solid fa-train-subway" aria-hidden="true"></i><b>지하철 1호선</b><span>양방향 다음 열차, 첫차 · 막차</span></li>
+              <li><i class="fa-solid fa-bus" aria-hidden="true"></i><b>버스</b><span>실시간 도착, 노선 위 버스 위치</span></li>
+              <li><i class="fa-solid fa-bell" aria-hidden="true"></i><b>막차 알림</b><span>걷는 시간까지 계산해서 알림</span></li>
+            </ul>
+
+            <h4 class="showcase__subhead">신경 쓴 점</h4>
+            <ul class="showcase__list">
+              <li>공공데이터 인증키는 앱에 넣지 않고 서버(Cloudflare Worker)에만 보관</li>
+              <li>시간표 · 노선 · 보행로 데이터를 Python으로 변환해 앱에 내장</li>
+              <li>커밋마다 CI와 비밀값 검사(gitleaks)로 점검</li>
+            </ul>
+
+            <ul class="chips chips--sm showcase__stack" aria-label="사용 기술">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Glance</li><li>Room</li><li>DataStore</li><li>WorkManager</li><li>Cloudflare Worker</li><li>Python</li>
+            </ul>
+
+            <p class="showcase__private"><i class="fa-solid fa-lock" aria-hidden="true"></i> 비공개 저장소라 코드 링크는 없습니다.</p>
+          </div>
         </article>
       </div>
     </section>
 
     <!-- ===================== Skills ===================== -->
-    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+    <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <h2 class="section__title reveal" id="skills-title"><span>02.</span> Skills</h2>
+        <h2 class="section__title reveal" id="skills-title"><span>03.</span> Skills</h2>
 
         <div class="skills">
           <article class="skill-card card card--hover reveal">
@@ -208,9 +340,9 @@
     </section>
 
     <!-- ===================== Projects (GitHub API) ===================== -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
+    <section class="section section--alt" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <h2 class="section__title reveal" id="projects-title"><span>03.</span> Projects</h2>
+        <h2 class="section__title reveal" id="projects-title"><span>04.</span> Projects</h2>
         <p class="section__desc reveal">공개 저장소는 GitHub API로 불러오고, 비공개 작업물은 직접 정리했습니다.</p>
 
         <div class="filters" id="project-filters" role="group" aria-label="언어별 필터"></div>
@@ -227,9 +359,9 @@
     </section>
 
     <!-- ===================== Contact ===================== -->
-    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+    <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <h2 class="section__title reveal" id="contact-title"><span>04.</span> Contact</h2>
+        <h2 class="section__title reveal" id="contact-title"><span>05.</span> Contact</h2>
         <p class="section__desc reveal">궁금한 점이나 하고 싶은 이야기가 있다면 편하게 남겨 주세요.</p>
 
         <form class="contact-form card reveal" id="contact-form" novalidate>

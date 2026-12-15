@@ -4,7 +4,7 @@
  *   - 앵커 링크: 부드러운 스크롤 + 모바일 메뉴 닫기
  *   - 현재 보고 있는 섹션의 메뉴 강조 (scroll spy)
  */
-import { $, $$, required } from "../core/dom.js";
+import { $$, required } from "../core/dom.js";
 import { updateSlice, watch } from "../core/store.js";
 
 const TABLET = window.matchMedia("(min-width: 768px)");
@@ -41,18 +41,19 @@ const initMenu = (store) => {
   });
 };
 
+// 이벤트 위임: 나중에 그려지는 링크(Journey 단계 바로 가기 등)도 같은 방식으로 처리
 const initSmoothScroll = (store) => {
-  $$('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const id = link.getAttribute("href");
-      const target = id.length > 1 ? $(id) : null;
-      if (!target) return;
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute("href");
+    const target = id.length > 1 ? document.getElementById(id.slice(1)) : null;
+    if (!target) return;
 
-      event.preventDefault(); // 기본 점프 이동을 막고 부드럽게 이동
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", id);
-      setMenuOpen(store, false);
-    });
+    event.preventDefault(); // 기본 점프 이동을 막고 부드럽게 이동
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", id);
+    setMenuOpen(store, false);
   });
 };
 

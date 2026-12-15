@@ -56,6 +56,11 @@
   transform: translateY(-2px);
 }
 
+.btn--sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+}
+
 .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
