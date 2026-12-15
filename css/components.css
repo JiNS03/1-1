@@ -115,6 +115,11 @@
   background: var(--color-primary-soft);
 }
 
+.badge--current {
+  color: var(--color-on-primary);
+  background: linear-gradient(120deg, var(--color-primary), var(--color-accent));
+}
+
 .badge--private {
   color: var(--color-text-muted);
   background: var(--color-bg-alt);

@@ -166,6 +166,16 @@ test("computeStats: 공개 저장소 수 · 마지막 업데이트는 내 저장
   assert.equal(stats.lastPushedAt, "2026-11-01T00:00:00Z"); // 팀 저장소(12/07)는 제외
 });
 
+test("currentRepo: 지금 보고 있는 저장소만 isCurrent (대소문자 무시)", () => {
+  const items = buildProjectList(
+    { own: [mine("1-1"), mine("A-1")], extra: [teamRepo] },
+    { user: "JiNS03", currentRepo: "1-1" }
+  );
+  assert.deepEqual(items.filter((i) => i.isCurrent).map((i) => i.name), ["1-1"]);
+  assert.equal(normalizeRepo(repo({ name: "E1-1" }), { currentRepo: "e1-1" }).isCurrent, true);
+  assert.equal(normalizeRepo(repo({ name: "E1-1" })).isCurrent, false); // 설정이 없으면 표시 안 함
+});
+
 test("codysseyTimeline: Codyssey 저장소만, 만든 날짜순", () => {
   const items = selectVisibleRepos([
     repo({ name: "E1-2", description: "Codyssey E1-2 - 퀴즈", created_at: "2026-11-10T00:00:00Z" }),

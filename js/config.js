@@ -14,6 +14,8 @@ export const CONFIG = Object.freeze({
     ]),
     // 다른 계정에 있는 참여 프로젝트 ("소유자/저장소"). 목록 맨 앞에 고정되고 Team 배지가 붙는다.
     extraRepos: Object.freeze(["2dion/CareBridge"]),
+    // 지금 보고 있는 이 포트폴리오의 저장소 → "This site" 배지
+    currentRepo: "1-1",
     // 비공개 저장소 소개 (토큰 없이 직접 작성한 데이터). 같은 사이트의 파일이라 API 한도와 무관하다.
     privateProjectsUrl: "data/private-projects.json",
     timeoutMs: 8000, // 응답이 이보다 늦으면 실패로 처리

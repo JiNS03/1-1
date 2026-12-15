@@ -94,6 +94,21 @@
   color: var(--color-text-muted);
 }
 
+/* 지금 보고 있는 이 사이트의 저장소: 테두리 강조 */
+.project-card--current {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-card);
+}
+
+.project-card__current-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
 .project-card__private-note {
   display: inline-flex;
   align-items: center;

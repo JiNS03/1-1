@@ -20,7 +20,7 @@ export const isCodysseyRepo = ({ name, description }, codysseyRepos = []) =>
  *   user     : 내 GitHub 아이디. 소유자가 다르면 팀 프로젝트(isTeam)로 본다.
  *   priority : 정렬 우선순위. 2 = 참여 프로젝트, 1 = 비공개 대표 작업물, 0 = 일반 저장소
  */
-export const normalizeRepo = (repo, { codysseyRepos = [], user = "", priority = 0 } = {}) => {
+export const normalizeRepo = (repo, { codysseyRepos = [], user = "", priority = 0, currentRepo = "" } = {}) => {
   const {
     name,
     full_name: fullName = name,
@@ -41,6 +41,7 @@ export const normalizeRepo = (repo, { codysseyRepos = [], user = "", priority = 
     owner,
     isTeam: Boolean(user && owner) && owner.toLowerCase() !== user.toLowerCase(),
     isPrivate: false,
+    isCurrent: Boolean(currentRepo) && String(name).toLowerCase() === currentRepo.toLowerCase(),
     priority,
     description: description?.trim() || "",
     language: language ?? NO_LANGUAGE,
@@ -60,10 +61,10 @@ export const compareByQuality = (a, b) =>
   new Date(b.updatedAt) - new Date(a.updatedAt);
 
 /** 내 저장소 목록 → 포크 · 보관 · 숨김 제외 → 정규화 → 정렬 */
-export const selectVisibleRepos = (repos, { hiddenRepos = [], codysseyRepos = [], user = "" } = {}) =>
+export const selectVisibleRepos = (repos, { hiddenRepos = [], codysseyRepos = [], user = "", currentRepo = "" } = {}) =>
   repos
     .filter(({ fork, archived, name }) => !fork && !archived && !hiddenRepos.includes(name))
-    .map((repo) => normalizeRepo(repo, { codysseyRepos, user }))
+    .map((repo) => normalizeRepo(repo, { codysseyRepos, user, currentRepo }))
     .sort(compareByQuality);
 
 /**
@@ -73,9 +74,9 @@ export const selectVisibleRepos = (repos, { hiddenRepos = [], codysseyRepos = []
  */
 export const buildProjectList = (
   { own = [], extra = [], privates = [] },
-  { hiddenRepos = [], codysseyRepos = [], user = "" } = {}
+  { hiddenRepos = [], codysseyRepos = [], user = "", currentRepo = "" } = {}
 ) => {
-  const mine = selectVisibleRepos(own, { hiddenRepos, codysseyRepos, user });
+  const mine = selectVisibleRepos(own, { hiddenRepos, codysseyRepos, user, currentRepo });
   const seenFull = new Set(mine.map(({ fullName }) => fullName.toLowerCase()));
   const seenName = new Set(mine.map(({ repoName }) => repoName.toLowerCase()));
 

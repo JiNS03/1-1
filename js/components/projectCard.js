@@ -1,11 +1,13 @@
 import { escapeHTML, safeUrl } from "../utils/html.js";
 import { formatDate } from "../utils/format.js";
+import { CURRENT_BADGE, PRIVATE_BADGE, TEAM_BADGE, CODYSSEY_BADGE } from "./badges.js";
 
-const badges = ({ isPrivate, isTeam, isCodyssey }) =>
+const badges = ({ isCurrent, isPrivate, isTeam, isCodyssey }) =>
   [
-    isPrivate ? '<span class="badge badge--private"><i class="fa-solid fa-lock" aria-hidden="true"></i>Private</span>' : "",
-    isTeam ? '<span class="badge badge--team">Team</span>' : "",
-    isCodyssey ? '<span class="badge">Codyssey</span>' : "",
+    isCurrent ? CURRENT_BADGE : "",
+    isPrivate ? PRIVATE_BADGE : "",
+    isTeam ? TEAM_BADGE : "",
+    isCodyssey ? CODYSSEY_BADGE : "",
   ].join("");
 
 const icon = ({ isPrivate, isTeam }) => {
@@ -37,8 +39,15 @@ const meta = ({ isPrivate, language, updatedAt, period, role }) => {
 
 /** 프로젝트 하나 → 카드 HTML (템플릿 리터럴) */
 export const projectCard = (project) => {
-  const { name, owner, isTeam, isPrivate, description, language, stars, url, homepage, stack = [] } = project;
-  const classes = ["project-card", "card", "card--hover", isTeam ? "project-card--team" : "", isPrivate ? "project-card--private" : ""];
+  const { name, owner, isTeam, isPrivate, isCurrent, description, language, stars, url, homepage, stack = [] } = project;
+  const classes = [
+    "project-card",
+    "card",
+    "card--hover",
+    isTeam ? "project-card--team" : "",
+    isPrivate ? "project-card--private" : "",
+    isCurrent ? "project-card--current" : "",
+  ];
 
   return `
   <article class="${classes.filter(Boolean).join(" ")}" data-lang="${escapeHTML(language)}">
@@ -63,7 +72,9 @@ export const projectCard = (project) => {
       ${isPrivate
         ? '<span class="project-card__private-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> 비공개 저장소</span>'
         : externalLink(url, "저장소 보기", "fa-solid fa-arrow-right")}
-      ${externalLink(homepage, "사이트 보기", "fa-solid fa-arrow-up-right-from-square")}
+      ${isCurrent
+        ? '<span class="project-card__current-note"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> 지금 보고 있는 사이트</span>'
+        : externalLink(homepage, "사이트 보기", "fa-solid fa-arrow-up-right-from-square")}
     </div>
   </article>`;
 };

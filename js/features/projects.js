@@ -58,7 +58,7 @@ const collectPrivates = (result, codysseyRepos) => {
 
 export const loadProjects = async (store, { force = false } = {}) => {
   const requestId = ++latestRequest;
-  const { user, hiddenRepos, codysseyRepos, extraRepos, privateProjectsUrl, timeoutMs, cacheTtlMs } = CONFIG.github;
+  const { user, hiddenRepos, codysseyRepos, extraRepos, currentRepo, privateProjectsUrl, timeoutMs, cacheTtlMs } = CONFIG.github;
   const options = { timeoutMs, cacheTtlMs, force };
   updateSlice(store, "projects", { status: "loading", error: null, stale: false });
 
@@ -72,7 +72,7 @@ export const loadProjects = async (store, { force = false } = {}) => {
 
   const extra = collectExtras(extras, extraRepos);
   const privates = collectPrivates(privateData, codysseyRepos);
-  const build = (ownData) => buildProjectList({ own: ownData, extra, privates }, { hiddenRepos, codysseyRepos, user });
+  const build = (ownData) => buildProjectList({ own: ownData, extra, privates }, { hiddenRepos, codysseyRepos, user, currentRepo });
 
   if (own.status === "fulfilled") {
     const items = build(own.value.data);
