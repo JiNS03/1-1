@@ -8,13 +8,33 @@
 
 ## 스크린샷
 
-| 데스크톱 | 모바일 | 다크 모드 |
-|:---:|:---:|:---:|
-| <img src="docs/desktop.png" width="260" alt="데스크톱 화면"> | <img src="docs/mobile.png" width="130" alt="모바일 화면"> | <img src="docs/dark.png" width="260" alt="다크 모드 화면"> |
+### 데스크톱 (1440px)
 
-| 모바일 메뉴 | 로딩 | 에러 (403) | 빈 상태 |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/mobile-menu.png" width="130" alt="모바일 햄버거 메뉴"> | <img src="docs/state-loading.png" width="200" alt="로딩 상태"> | <img src="docs/state-error.png" width="200" alt="에러 상태"> | <img src="docs/state-empty.png" width="200" alt="빈 상태"> |
+| Hero | About |
+|:---:|:---:|
+| <img src="docs/desktop-hero.png" alt="데스크톱 Hero"> | <img src="docs/desktop-about.png" alt="데스크톱 About"> |
+| **Skills** | **Projects** |
+| <img src="docs/desktop-skills.png" alt="데스크톱 Skills"> | <img src="docs/desktop-projects.png" alt="데스크톱 Projects"> |
+| **Contact** | |
+| <img src="docs/desktop-contact.png" alt="데스크톱 Contact"> | |
+
+### 모바일 (390px)
+
+| Hero | 햄버거 메뉴 | About | Projects | Contact |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/mobile-hero.png" width="150" alt="모바일 Hero"> | <img src="docs/mobile-menu.png" width="150" alt="모바일 햄버거 메뉴"> | <img src="docs/mobile-about.png" width="150" alt="모바일 About"> | <img src="docs/mobile-projects.png" width="150" alt="모바일 Projects"> | <img src="docs/mobile-contact.png" width="150" alt="모바일 Contact"> |
+
+### 다크 모드
+
+| Hero | Projects |
+|:---:|:---:|
+| <img src="docs/dark-hero.png" alt="다크 모드 Hero"> | <img src="docs/dark-projects.png" alt="다크 모드 Projects"> |
+
+### Projects 상태별 UI
+
+| 로딩 | 에러 (403) | 빈 상태 |
+|:---:|:---:|:---:|
+| <img src="docs/state-loading.png" alt="로딩 상태"> | <img src="docs/state-error.png" alt="에러 상태"> | <img src="docs/state-empty.png" alt="빈 상태"> |
 
 ## 사용 기술
 
