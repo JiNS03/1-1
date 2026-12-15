@@ -1,0 +1,37 @@
+/* =========================================================
+   Skills: 분야별 기술 카드 (1 → 2 → 4열)
+   ========================================================= */
+.skills {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.skill-card {
+  padding: var(--space-6);
+}
+
+.skill-card h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-lg);
+  margin-bottom: var(--space-4);
+}
+
+.skill-card h3 i {
+  color: var(--color-primary);
+}
+
+@media (min-width: 768px) {
+  .skills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

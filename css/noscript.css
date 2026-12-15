@@ -1,0 +1,26 @@
+/* JavaScript가 꺼진 브라우저용 (<noscript> 안에서만 로드)
+   스크롤 애니메이션으로 숨겨 둔 요소를 그대로 보여 주고, JS가 필요한 영역은 숨긴다. */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.filters,
+.stats,
+.theme-toggle,
+.nav__burger {
+  display: none;
+}
+
+/* 메뉴는 항상 펼쳐서 표시 */
+.nav__menu {
+  position: static;
+  flex-direction: row;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}

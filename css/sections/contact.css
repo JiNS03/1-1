@@ -1,0 +1,26 @@
+/* =========================================================
+   Contact: 문의 폼 (필드 스타일은 components.css의 .field)
+   ========================================================= */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+  padding: var(--space-6);
+}
+
+.contact-form__submit {
+  align-self: flex-start;
+}
+
+.form-status {
+  font-weight: 700;
+}
+
+.form-status.success {
+  color: var(--color-success);
+}
+
+.form-status.error {
+  color: var(--color-error);
+}

@@ -1,0 +1,107 @@
+/* =========================================================
+   디자인 토큰: 색상 · 폰트 · 간격 · 크기
+   다른 CSS 파일은 값을 직접 쓰지 않고 이 변수만 참조한다.
+   ========================================================= */
+:root {
+  /* 색상 - 라이트 */
+  --color-bg: #f7f8fb;
+  --color-bg-alt: #eef1f7;
+  --color-surface: #ffffff;
+  --color-surface-glass: rgba(255, 255, 255, 0.82);
+  --color-text: #1b1f2a;
+  --color-text-muted: #5b6475;
+  --color-border: #dde2ec;
+  --color-grid: rgba(27, 31, 42, 0.09);
+  --color-primary: #2f6bff;
+  --color-primary-hover: #1f55d6;
+  --color-primary-soft: rgba(47, 107, 255, 0.1);
+  --color-primary-glow: rgba(47, 107, 255, 0.35);
+  --color-accent: #14b88a;
+  --color-accent-soft: rgba(20, 184, 138, 0.14);
+  --color-error: #d93a3a;
+  --color-success: #138a5e;
+  --color-on-primary: #ffffff;
+  --color-header: rgba(247, 248, 251, 0.6);
+  --color-header-scrolled: rgba(255, 255, 255, 0.94);
+  --shadow-card: 0 2px 6px rgba(20, 30, 60, 0.06), 0 8px 24px rgba(20, 30, 60, 0.06);
+  --shadow-card-hover: 0 6px 12px rgba(20, 30, 60, 0.08), 0 18px 40px rgba(20, 30, 60, 0.12);
+  --shadow-float: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  /* 폰트 */
+  --font-base: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.75rem, 4vw, 2.25rem);
+  --fs-hero: clamp(2.25rem, 8vw, 4.25rem);
+
+  /* 간격 (4px 단위) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --section-pad: var(--space-16);
+
+  /* 크기 · 모양 · 움직임 */
+  --container-max: 1120px;
+  --header-h: 64px;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --transition: 0.25s ease;
+}
+
+/* 다크 모드: 같은 이름의 변수만 바꿔서 전체 화면이 따라 바뀐다 */
+[data-theme="dark"] {
+  --color-bg: #0f131b;
+  --color-bg-alt: #151a24;
+  --color-surface: #1a2030;
+  --color-surface-glass: rgba(26, 32, 48, 0.82);
+  --color-text: #e6e9f0;
+  --color-text-muted: #9aa3b5;
+  --color-border: #2a3244;
+  --color-grid: rgba(230, 233, 240, 0.07);
+  --color-primary: #6b95ff;
+  --color-primary-hover: #8aacff;
+  --color-primary-soft: rgba(107, 149, 255, 0.14);
+  --color-primary-glow: rgba(107, 149, 255, 0.3);
+  --color-accent: #3ddbb0;
+  --color-accent-soft: rgba(61, 219, 176, 0.14);
+  --color-error: #ff7a7a;
+  --color-success: #4fd6a2;
+  --color-on-primary: #0f131b;
+  --color-header: rgba(15, 19, 27, 0.6);
+  --color-header-scrolled: rgba(21, 26, 36, 0.94);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 6px 12px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* 언어 색 (GitHub 색상 참고): data-lang 속성이 있는 요소 어디서나 var(--lang)로 사용 */
+[data-lang] { --lang: var(--color-text-muted); }
+[data-lang="Python"] { --lang: #3572a5; }
+[data-lang="JavaScript"] { --lang: #f1e05a; }
+[data-lang="HTML"] { --lang: #e34c26; }
+[data-lang="CSS"] { --lang: #563d7c; }
+[data-lang="Jupyter Notebook"] { --lang: #da5b0b; }
+[data-lang="Dockerfile"] { --lang: #384d54; }
+[data-lang="Kotlin"] { --lang: #a97bff; }
+[data-lang="C#"] { --lang: #178600; }
+
+/* 화면이 커지면 바뀌는 토큰 */
+@media (min-width: 768px) {
+  :root {
+    --section-pad: 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 72px;
+  }
+}

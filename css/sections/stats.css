@@ -1,0 +1,46 @@
+/* =========================================================
+   GitHub 통계 카드 (Hero 아래에 겹쳐 배치)
+   ========================================================= */
+.stats {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--space-12) * -1);
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.stat {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: var(--color-surface-glass); /* .card 배경을 반투명으로 덮어씀 */
+  backdrop-filter: blur(12px);
+}
+
+.stat i {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+}
+
+.stat__num {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat__label {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .stats__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+  }
+}

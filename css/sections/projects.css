@@ -1,0 +1,102 @@
+/* =========================================================
+   Projects: 필터 + 카드 그리드 (Grid: auto-fit + minmax)
+   ========================================================= */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+/* 화면 폭에 맞춰 열 수가 자동으로 바뀜 (미디어 쿼리 없이 반응형) */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-6);
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.project-card:hover {
+  border-color: var(--color-primary);
+}
+
+/* 카드 위쪽 언어 색 띠 */
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--lang);
+}
+
+.project-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.project-card__badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.project-card__badges > i {
+  color: var(--color-primary);
+  font-size: var(--fs-lg);
+}
+
+.project-card__title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-lg);
+  word-break: break-all;
+}
+
+.project-card__desc {
+  flex: 1;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.project-card__desc.empty {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.project-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.project-card__meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.project-card__link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--color-primary);
+  transition: gap var(--transition);
+}
+
+.project-card__link:hover {
+  gap: var(--space-2);
+}
