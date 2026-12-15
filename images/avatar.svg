@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t">
+  <title id="t">JiNS 아바타</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6b95ff"/>
+      <stop offset="1" stop-color="#2f6bff"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="120" cy="120" r="120"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="240" height="240" fill="url(#bg)"/>
+    <!-- code lines in background -->
+    <g fill="#ffffff" opacity="0.16">
+      <rect x="22" y="40" width="52" height="7" rx="3.5"/>
+      <rect x="82" y="40" width="30" height="7" rx="3.5"/>
+      <rect x="36" y="56" width="40" height="7" rx="3.5"/>
+      <rect x="160" y="34" width="56" height="7" rx="3.5"/>
+      <rect x="172" y="50" width="38" height="7" rx="3.5"/>
+      <rect x="18" y="74" width="28" height="7" rx="3.5"/>
+    </g>
+    <!-- body / hoodie -->
+    <path d="M38 240 C42 186 74 162 120 162 C166 162 198 186 202 240 Z" fill="#1b1f2a"/>
+    <path d="M100 164 L120 192 L140 164 Z" fill="#2c3346"/>
+    <!-- neck -->
+    <rect x="106" y="140" width="28" height="28" rx="10" fill="#f2c7a5"/>
+    <!-- head -->
+    <ellipse cx="120" cy="112" rx="40" ry="44" fill="#f7d3b5"/>
+    <!-- ears -->
+    <ellipse cx="80" cy="116" rx="7" ry="10" fill="#f2c7a5"/>
+    <ellipse cx="160" cy="116" rx="7" ry="10" fill="#f2c7a5"/>
+    <!-- hair -->
+    <path d="M78 108 C74 72 98 58 122 60 C150 60 168 78 162 108 C156 92 146 84 132 84 C118 92 98 92 84 88 C80 94 79 100 78 108 Z" fill="#20232b"/>
+    <!-- glasses -->
+    <g fill="none" stroke="#20232b" stroke-width="3.5">
+      <rect x="90" y="104" width="26" height="20" rx="7"/>
+      <rect x="124" y="104" width="26" height="20" rx="7"/>
+      <path d="M116 112 h8"/>
+    </g>
+    <!-- eyes -->
+    <circle cx="103" cy="114" r="3.2" fill="#20232b"/>
+    <circle cx="137" cy="114" r="3.2" fill="#20232b"/>
+    <!-- smile -->
+    <path d="M108 136 Q120 145 132 136" fill="none" stroke="#b5694b" stroke-width="3" stroke-linecap="round"/>
+    <!-- laptop -->
+    <path d="M58 206 L72 176 L168 176 L182 206 Z" fill="#c9d2e3"/>
+    <rect x="48" y="204" width="144" height="10" rx="4" fill="#aeb9cf"/>
+    <circle cx="120" cy="191" r="6" fill="#ffffff" opacity="0.85"/>
+  </g>
+</svg>

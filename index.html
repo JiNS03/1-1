@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="우송대학교 컴퓨터정보보안전공 JiNS의 포트폴리오">
+  <title>JiNS | Portfolio</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- 헤더: 로고(왼쪽) + 메뉴(오른쪽), Flexbox -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="주요 메뉴">
+      <a class="nav__logo" href="#hero">JiNS<span>.</span></a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="다크 모드로 전환">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn nav__burger" id="nav-burger" type="button"
+                aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">Hello, World!</p>
+        <h1 class="hero__title" id="hero-title">
+          안녕하세요,<br><strong>JiNS</strong>입니다.
+        </h1>
+        <p class="hero__typing" aria-live="polite">
+          <span class="hero__prompt" aria-hidden="true">&gt;</span>
+          <span id="typing-text">컴퓨터정보보안을 공부합니다</span><span class="hero__cursor" aria-hidden="true"></span>
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
+          <a class="btn btn--ghost" href="#contact">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="about-title"><span>01.</span> About</h2>
+        <div class="about">
+          <figure class="about__avatar reveal">
+            <img src="images/avatar.svg" alt="안경을 쓰고 노트북 앞에 있는 JiNS의 아바타 일러스트" width="240" height="240">
+          </figure>
+          <div class="about__body reveal">
+            <p class="about__lead">
+              우송대학교 <strong>컴퓨터정보보안전공 3학년</strong> JiNS입니다.
+            </p>
+            <p>
+              웹, 파이썬, 인공지능, 안드로이드 앱까지 여러 분야를 직접 만들어 보며 배우고 있습니다.
+              만든 과정과 결과는 GitHub에 기록합니다.
+            </p>
+            <dl class="about__facts">
+              <div><dt>이름</dt><dd>JiNS</dd></div>
+              <div><dt>출생</dt><dd>2003년</dd></div>
+              <div><dt>학교</dt><dd>우송대학교</dd></div>
+              <div><dt>전공</dt><dd>컴퓨터정보보안 · 3학년</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="skills-title"><span>02.</span> Skills</h2>
+        <div class="skills">
+          <article class="skill-card reveal">
+            <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Language</h3>
+            <ul class="chips">
+              <li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>Kotlin</li><li>C#</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> AI · Data</h3>
+            <ul class="chips">
+              <li>PyTorch</li><li>OpenCV</li><li>NumPy</li><li>Matplotlib</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Tools</h3>
+            <ul class="chips">
+              <li>Git / GitHub</li><li>Docker</li><li>Linux (WSL)</li><li>VS Code</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Interest</h3>
+            <ul class="chips">
+              <li>정보보안</li><li>Android</li><li>Unity WebGL</li><li>웹 개발</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects: GitHub API -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="projects-title"><span>03.</span> Projects</h2>
+        <p class="section__desc reveal">GitHub 공개 저장소를 API로 불러옵니다.</p>
+
+        <div class="filters" id="project-filters" role="group" aria-label="언어별 필터"></div>
+
+        <!-- 상태(loading / success / error / empty)에 따라 JS가 내용을 바꿔 그린다 -->
+        <div class="projects" id="projects-view" aria-live="polite" aria-busy="true"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title reveal" id="contact-title"><span>04.</span> Contact</h2>
+        <p class="section__desc reveal">궁금한 점이나 하고 싶은 이야기가 있다면 편하게 남겨 주세요.</p>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동"
+                   aria-describedby="name-error">
+            <p class="field__error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com"
+                   aria-describedby="email-error">
+            <p class="field__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="내용을 입력하세요"
+                      aria-describedby="message-error"></textarea>
+            <p class="field__error" id="message-error" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--primary contact-form__submit" type="submit" id="contact-submit">
+            보내기 <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+          </button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span id="year">2026</span> JiNS. All rights reserved.</p>
+      <ul class="social">
+        <li>
+          <a href="https://github.com/JiNS03" target="_blank" rel="noopener" aria-label="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:tempera0925@naver.com" aria-label="이메일 보내기">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="맨 위로 이동">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>
