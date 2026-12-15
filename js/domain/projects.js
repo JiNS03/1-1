@@ -6,25 +6,36 @@ export const ALL = "All";
 export const NO_LANGUAGE = "기타";
 const CODYSSEY = /codyssey/i;
 
+/**
+ * Codyssey 작업물인지: 지정한 저장소 목록에 있거나(대소문자 무시) 설명에 "Codyssey"가 있으면 true
+ */
+export const isCodysseyRepo = ({ name, description }, codysseyRepos = []) =>
+  codysseyRepos.some((repo) => repo.toLowerCase() === String(name).toLowerCase()) ||
+  CODYSSEY.test(description ?? "");
+
 /** GitHub API 응답 하나 → 화면에서 쓰는 모양 (필요한 값만 구조분해로 꺼냄) */
-export const normalizeRepo = ({
-  name,
-  description,
-  language,
-  stargazers_count: stars = 0,
-  html_url: url,
-  pushed_at: updatedAt,
-  created_at: createdAt,
-}) => ({
-  name,
-  description: description?.trim() || "",
-  language: language ?? NO_LANGUAGE,
-  stars,
-  url,
-  updatedAt,
-  createdAt,
-  isCodyssey: CODYSSEY.test(description ?? ""),
-});
+export const normalizeRepo = (repo, { codysseyRepos = [] } = {}) => {
+  const {
+    name,
+    description,
+    language,
+    stargazers_count: stars = 0,
+    html_url: url,
+    pushed_at: updatedAt,
+    created_at: createdAt,
+  } = repo;
+
+  return {
+    name,
+    description: description?.trim() || "",
+    language: language ?? NO_LANGUAGE,
+    stars,
+    url,
+    updatedAt,
+    createdAt,
+    isCodyssey: isCodysseyRepo(repo, codysseyRepos),
+  };
+};
 
 /** 설명이 있는 저장소를 앞으로, 같은 조건이면 최근 업데이트 순 */
 export const compareByQuality = (a, b) =>
@@ -32,10 +43,10 @@ export const compareByQuality = (a, b) =>
   new Date(b.updatedAt) - new Date(a.updatedAt);
 
 /** 원본 응답 배열 → 포크·숨김 저장소 제외 → 정규화 → 정렬 */
-export const selectVisibleRepos = (repos, hiddenRepos = []) =>
+export const selectVisibleRepos = (repos, { hiddenRepos = [], codysseyRepos = [] } = {}) =>
   repos
     .filter(({ fork, archived, name }) => !fork && !archived && !hiddenRepos.includes(name))
-    .map(normalizeRepo)
+    .map((repo) => normalizeRepo(repo, { codysseyRepos }))
     .sort(compareByQuality);
 
 /** 선택한 언어만 (All이면 전체) */

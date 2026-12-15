@@ -8,7 +8,7 @@ export const timelineItem = ({ name, summary, url, createdAt }) => `
     <p class="timeline__name">
       <a href="${escapeHTML(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${escapeHTML(name)}</a>
     </p>
-    <p class="timeline__desc">${escapeHTML(summary)}</p>
+    <p class="timeline__desc ${summary ? "" : "empty"}">${summary ? escapeHTML(summary) : "설명이 아직 없습니다."}</p>
   </li>`;
 
 export const timelineMessage = (text) => `<li class="timeline__placeholder">${escapeHTML(text)}</li>`;

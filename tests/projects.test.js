@@ -8,6 +8,7 @@ import {
   computeStats,
   summarize,
   codysseyTimeline,
+  isCodysseyRepo,
   ALL,
   NO_LANGUAGE,
 } from "../js/domain/projects.js";
@@ -37,7 +38,7 @@ test("normalizeRepo: 필요한 값만 꺼내고 빈 값은 기본값으로", () 
 test("selectVisibleRepos: 포크 · 보관 · 숨김 저장소 제외", () => {
   const items = selectVisibleRepos(
     [repo({ name: "a" }), repo({ name: "b", fork: true }), repo({ name: "c", archived: true }), repo({ name: "test" })],
-    ["test"]
+    { hiddenRepos: ["test"] }
   );
   assert.deepEqual(items.map((i) => i.name), ["a"]);
 });
@@ -90,6 +91,30 @@ test("summarize: 'Codyssey 미션명:' 또는 ' - ' 앞부분 제거", () => {
   assert.equal(summarize("Codyssey E1-3: AI 계산기"), "AI 계산기");
   assert.equal(summarize("Codyssey E1-2 - Python 퀴즈 게임"), "Python 퀴즈 게임");
   assert.equal(summarize("일반 설명: 콜론 포함"), "일반 설명: 콜론 포함");
+});
+
+test("isCodysseyRepo: 지정 목록(대소문자 무시) 또는 설명의 'Codyssey'", () => {
+  const list = ["C1", "A-1", "E1-1"];
+  assert.equal(isCodysseyRepo({ name: "c1", description: null }, list), true);
+  assert.equal(isCodysseyRepo({ name: "e1-1", description: "" }, list), true);
+  assert.equal(isCodysseyRepo({ name: "1-1", description: "Codyssey 1-1: 포트폴리오" }, list), true);
+  assert.equal(isCodysseyRepo({ name: "C-", description: null }, list), false); // 비슷한 이름은 제외
+  assert.equal(isCodysseyRepo({ name: "Naru", description: "앱" }, list), false);
+});
+
+test("selectVisibleRepos: codysseyRepos 목록이 배지·타임라인에 반영된다", () => {
+  const items = selectVisibleRepos(
+    [
+      repo({ name: "A-1", created_at: "2026-08-20T00:00:00Z" }),
+      repo({ name: "C1", created_at: "2026-07-10T00:00:00Z" }),
+      repo({ name: "Personal", created_at: "2026-06-01T00:00:00Z" }),
+    ],
+    { codysseyRepos: ["C1", "A-1"] }
+  );
+  assert.deepEqual(items.filter((i) => i.isCodyssey).map((i) => i.name).sort(), ["A-1", "C1"]);
+  const timeline = codysseyTimeline(items);
+  assert.deepEqual(timeline.map((t) => t.name), ["C1", "A-1"]);
+  assert.equal(timeline[0].summary, ""); // 설명이 없으면 빈 요약
 });
 
 test("codysseyTimeline: Codyssey 저장소만, 만든 날짜순", () => {

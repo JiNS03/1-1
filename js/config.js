@@ -5,6 +5,13 @@ export const CONFIG = Object.freeze({
   github: Object.freeze({
     user: "JiNS03",
     hiddenRepos: Object.freeze(["test", "test_01", "HelloCodespace"]), // 연습용 저장소
+    // Codyssey 작업물 (이름은 대소문자 무시). 설명에 "Codyssey"가 들어간 저장소도 자동으로 포함된다.
+    codysseyRepos: Object.freeze([
+      "C1", "C2", "C3",
+      "A-1", "A-2", "A-3",
+      "B-1", "B-2",
+      "E1-1", "E1-2", "E1-3",
+    ]),
     timeoutMs: 8000, // 응답이 이보다 늦으면 실패로 처리
     cacheTtlMs: 10 * 60 * 1000, // 같은 탭에서 10분 동안은 다시 호출하지 않음 (시간당 60회 제한 대비)
   }),

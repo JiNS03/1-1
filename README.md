@@ -127,7 +127,7 @@
 
 - **Hero**: 점 격자 배경과 움직이는 빛, 실제 프로필을 `cat profile.json`처럼 보여 주는 터미널 카드
 - **GitHub 통계**: 공개 저장소 · 사용 언어 · Codyssey 미션 수 · 마지막 커밋을 API 데이터로 계산
-- **Codyssey Journey**: 설명에 "Codyssey"가 들어간 저장소를 만든 날짜순 타임라인으로 자동 생성
+- **Codyssey Journey**: Codyssey 작업물(C1~3, A-1~3, B-1~2, E1-1~3, 1-1)을 만든 날짜순 타임라인으로 자동 생성. 목록은 `js/config.js`의 `codysseyRepos`이고, 설명에 "Codyssey"가 들어간 저장소도 자동으로 포함
 - **프로젝트 카드**: 언어 색 띠, Codyssey 배지, 설명 있는 저장소를 앞쪽에 정렬
 
 ## 요구사항 체크

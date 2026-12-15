@@ -35,13 +35,13 @@ let latestRequest = 0; // 재시도를 연달아 눌러도 마지막 요청 결�
 
 export const loadProjects = async (store, { force = false } = {}) => {
   const requestId = ++latestRequest;
-  const { user, hiddenRepos, timeoutMs, cacheTtlMs } = CONFIG.github;
+  const { user, hiddenRepos, codysseyRepos, timeoutMs, cacheTtlMs } = CONFIG.github;
   updateSlice(store, "projects", { status: "loading", error: null, stale: false });
 
   try {
     const { data, savedAt } = await fetchRepos(user, { timeoutMs, cacheTtlMs, force });
     if (requestId !== latestRequest) return;
-    const items = selectVisibleRepos(data, hiddenRepos);
+    const items = selectVisibleRepos(data, { hiddenRepos, codysseyRepos });
     updateSlice(store, "projects", { status: items.length ? "success" : "empty", items, savedAt, filter: ALL });
   } catch (error) {
     if (requestId !== latestRequest) return;
@@ -49,7 +49,7 @@ export const loadProjects = async (store, { force = false } = {}) => {
     // 실패했지만 이전에 받아 둔 데이터가 있으면 그것을 보여 주고 안내만 한다
     const cached = readAnyCache(user);
     if (cached) {
-      const items = selectVisibleRepos(cached.data, hiddenRepos);
+      const items = selectVisibleRepos(cached.data, { hiddenRepos, codysseyRepos });
       updateSlice(store, "projects", {
         status: items.length ? "success" : "empty",
         items,
