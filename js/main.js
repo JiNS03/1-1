@@ -237,19 +237,31 @@ const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("ko-KR", { year: "numeric", month: "short", day: "numeric" });
 
 // GitHub 응답 객체에서 필요한 값만 구조분해 할당으로 꺼낸다
-const toProject = ({ name, description, language, stargazers_count: stars, html_url: url, pushed_at: updatedAt }) => ({
+const toProject = ({
+  name, description, language, stargazers_count: stars, html_url: url, pushed_at: updatedAt, created_at: createdAt,
+}) => ({
   name,
   description,
   language: language ?? "기타",
   stars,
   url,
   updatedAt,
+  createdAt,
+  isCodyssey: /codyssey/i.test(description ?? ""),
 });
 
-const projectCard = ({ name, description, language, stars, url, updatedAt }) => `
-  <article class="project-card">
+// 설명이 있는 저장소를 앞으로, 그다음 최근 업데이트 순
+const byQuality = (a, b) =>
+  Number(Boolean(b.description)) - Number(Boolean(a.description)) ||
+  new Date(b.updatedAt) - new Date(a.updatedAt);
+
+const projectCard = ({ name, description, language, stars, url, updatedAt, isCodyssey }) => `
+  <article class="project-card" data-lang="${escapeHTML(language)}">
     <div class="project-card__head">
-      <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+      <div class="project-card__badges">
+        <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+        ${isCodyssey ? '<span class="badge">Codyssey</span>' : ""}
+      </div>
       <span class="project-card__meta"><span><i class="fa-regular fa-star" aria-hidden="true"></i> ${stars}</span></span>
     </div>
     <h3 class="project-card__title">${escapeHTML(name)}</h3>
@@ -291,10 +303,97 @@ const renderFilters = () => {
     .join("");
 };
 
+/* ---- GitHub 통계: 같은 state.projects에서 계산 ---- */
+const countUp = (el, target) => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || target === 0) {
+    el.textContent = target;
+    return;
+  }
+  const start = performance.now();
+  const duration = 1200;
+  const step = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - (1 - t) ** 3; // easeOutCubic
+    el.textContent = Math.round(target * eased);
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+const daysAgo = (iso) => {
+  const days = Math.floor((Date.now() - new Date(iso)) / 86400000);
+  return days <= 0 ? "오늘" : `${days}일 전`;
+};
+
+let renderedStatsFor = null; // 같은 데이터면 숫자 애니메이션을 다시 돌리지 않음
+
+const renderStats = () => {
+  const { status, items } = state.projects;
+  if (status === "success" && renderedStatsFor === items) return;
+  renderedStatsFor = status === "success" ? items : null;
+  const statEls = Object.fromEntries($$("[data-stat]").map((el) => [el.dataset.stat, el]));
+  const terminalRepos = $("#terminal-repos");
+
+  if (status !== "success") {
+    const text = status === "loading" ? "…" : "-";
+    Object.values(statEls).forEach((el) => {
+      el.textContent = text;
+    });
+    terminalRepos.textContent = status === "loading" ? "loading..." : "unavailable";
+    return;
+  }
+
+  const languages = new Set(items.map(({ language }) => language).filter((lang) => lang !== "기타"));
+  const missions = items.filter(({ isCodyssey }) => isCodyssey).length;
+  const latest = items.reduce((a, b) => (new Date(a.updatedAt) > new Date(b.updatedAt) ? a : b));
+
+  countUp(statEls.repos, items.length);
+  countUp(statEls.languages, languages.size);
+  countUp(statEls.missions, missions);
+  statEls.recent.textContent = daysAgo(latest.updatedAt);
+  terminalRepos.textContent = items.length;
+};
+
+/* ---- Codyssey 타임라인: 설명에 'Codyssey'가 있는 저장소를 만든 날짜순으로 ---- */
+const timelineEl = $("#timeline");
+
+const renderTimeline = () => {
+  const { status, items } = state.projects;
+  if (status === "loading") {
+    timelineEl.innerHTML = '<li class="timeline__placeholder">미션 기록을 불러오는 중...</li>';
+    return;
+  }
+
+  const missions = items
+    .filter(({ isCodyssey }) => isCodyssey)
+    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+  if (status !== "success" || missions.length === 0) {
+    timelineEl.innerHTML = '<li class="timeline__placeholder">표시할 미션 기록이 없습니다.</li>';
+    return;
+  }
+
+  timelineEl.innerHTML = missions
+    .map(({ name, description, url, createdAt }) => {
+      // "Codyssey E1-3: 설명" → "설명" 부분만
+      const [, summary = description] = description.split(/:\s|\s-\s/);
+      return `
+        <li class="timeline__item">
+          <p class="timeline__date">${formatDate(createdAt)}</p>
+          <p class="timeline__name"><a href="${escapeHTML(url)}" target="_blank" rel="noopener">${escapeHTML(name)}</a></p>
+          <p class="timeline__desc">${escapeHTML(summary)}</p>
+        </li>`;
+    })
+    .join("");
+};
+
 const renderProjects = () => {
   const { status, items, filter, error } = state.projects;
   projectsView.setAttribute("aria-busy", String(status === "loading"));
   renderFilters();
+  renderStats();
+  renderTimeline();
 
   if (status === "loading") {
     projectsView.innerHTML = `
@@ -360,7 +459,8 @@ async function loadProjects() {
     const repos = await response.json();
     const items = repos
       .filter(({ fork, name }) => !fork && !CONFIG.hiddenRepos.includes(name))
-      .map(toProject);
+      .map(toProject)
+      .sort(byQuality);
 
     setProjects({ status: items.length ? "success" : "empty", items, filter: "All" });
   } catch (err) {
