@@ -92,7 +92,7 @@
 ├── server/
 │   └── contact-mail.gs     # 메일 발송용 Google Apps Script (script.google.com에 배포, 사이트는 /exec 주소만 앎)
 ├── tests/                  # Node 내장 테스트 (node --test)
-├── images/ · docs/         # 아바타·파비콘 / README 스크린샷
+├── images/ · docs/         # 프로필 사진·파비콘 / README 스크린샷
 └── package.json            # npm test 스크립트만 (외부 라이브러리 없음)
 ```
 
@@ -153,7 +153,7 @@
 - **GitHub 통계**: 공개 저장소 · 사용 언어 · Codyssey 미션 수 · 마지막 커밋을 API 데이터로 계산
 - **Codyssey Journey**: **네이티브 과정**(C 생성형 AI → A 서비스 개발 → B 데이터·AI 서비스 → Final Project)과 **올인원 과정**(E1 개발 기본기 → 웹 프론트엔드)으로 나눠 6단계 · 미션 13개를 표시. 요약 숫자 · 과정별 머리말 · 단계별 미션 카드(태그 · 링크) · Final 수상 강조. 과정 · 단계 · 태그는 `data/journey.json`, 날짜 · 설명 · 링크는 GitHub 데이터에서 가져와 합침
 - **대표작**: CareBridge와 나루를 문제 → 해결 → 맡은 일 / 주요 기능 → 기술 순서로 소개 (정적 HTML, JS 없이도 보임)
-- **한 화면 섹션**: 소개 · 기술 · 연락은 높이를 `화면 - 헤더`로 잡아, 메뉴를 누르면 그 섹션 하나만 화면을 꽉 채움 (`.section--screen`). 휴대폰에서는 아바타 · 간격을 줄이고 부가 문구를 숨겨 한 화면에 맞춤
+- **한 화면 섹션**: 소개 · 기술 · 연락은 높이를 `화면 - 헤더`로 잡아, 메뉴를 누르면 그 섹션 하나만 화면을 꽉 채움 (`.section--screen`). 휴대폰에서는 프로필 사진 · 간격을 줄이고 부가 문구를 숨겨 한 화면에 맞춤
 - **팀 프로젝트**: 다른 계정의 참여 프로젝트([2dion/CareBridge](https://github.com/2dion/CareBridge), Codyssey Final Project 최우수상)를 `config.js`의 `extraRepos`로 지정해 함께 불러옴. 맨 앞 고정 + Team 배지. 통계의 "공개 저장소"는 내 계정 공개 저장소만 셈
 - **비공개 작업물** (Naru, Face Recognition, CERT): 비공개 저장소는 토큰 없이는 API로 읽을 수 없고, 토큰을 사이트에 넣으면 누구나 볼 수 있습니다. 그래서 보여 줄 내용만 `data/private-projects.json`에 직접 정리해 Private 배지와 함께 표시합니다. 저장소 링크는 만들지 않습니다.
 - **This site 표시**: 이 포트폴리오 저장소(1-1)는 카드와 타임라인에 "This site" 배지와 "지금 보고 있는 사이트" 문구로 표시 (`config.js`의 `currentRepo`)
