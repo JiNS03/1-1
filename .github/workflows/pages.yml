@@ -1,0 +1,58 @@
+# GitHub Pages 배포
+# 저장소에는 가린 값(JiNS · 아바타)만 있고, 배포할 때만 Secrets의 실제 이름 · 사진을 넣는다.
+#   PROFILE_NAME      : 실제 이름
+#   PROFILE_PHOTO_B64 : 프로필 사진(JPEG) base64
+# Secrets가 없으면 가린 상태 그대로 배포된다.
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: node --test "tests/*.test.js"
+
+      - name: Inject private profile (name · photo from Secrets)
+        env:
+          PROFILE_NAME: ${{ secrets.PROFILE_NAME }}
+          PROFILE_PHOTO_B64: ${{ secrets.PROFILE_PHOTO_B64 }}
+        run: node scripts/inject-profile.mjs
+
+      # 사이트에 필요한 파일만 배포 (README · 스크린샷 · 테스트 · 서버 코드 제외)
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r index.html css js data images _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          retention-days: 1
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

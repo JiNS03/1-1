@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- data-profile: 저장소에는 가린 값(JiNS · 아바타). 배포할 때 scripts/inject-profile.mjs가 Secrets의 실제 이름 · 사진으로 바꾼다 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JiNS | Portfolio</title>
-  <meta name="description" content="우송대학교 컴퓨터정보보안전공 JiNS의 포트폴리오. GitHub 프로젝트와 Codyssey 미션 기록.">
-  <meta name="author" content="JiNS">
+  <title data-profile="title">JiNS | Portfolio</title>
+  <meta name="description" content="우송대학교 컴퓨터정보보안전공 JiNS의 포트폴리오. GitHub 프로젝트와 Codyssey 미션 기록." data-profile="meta">
+  <meta name="author" content="JiNS" data-profile="meta">
   <meta name="theme-color" content="#2f6bff">
 
   <!-- 링크 공유 미리보기 -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="JiNS | Portfolio">
-  <meta property="og:description" content="우송대학교 컴퓨터정보보안전공 JiNS의 포트폴리오">
+  <meta property="og:title" content="JiNS | Portfolio" data-profile="meta">
+  <meta property="og:description" content="우송대학교 컴퓨터정보보안전공 JiNS의 포트폴리오" data-profile="meta">
   <meta property="og:url" content="https://jins03.github.io/1-1/">
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -77,7 +78,7 @@
       <div class="container hero__grid">
         <div class="hero__inner">
           <p class="hero__eyebrow"><span class="badge hero__badge">CS Student</span> Hello, World!</p>
-          <h1 class="hero__title" id="hero-title">안녕하세요,<br><strong>JiNS</strong>입니다.</h1>
+          <h1 class="hero__title" id="hero-title">안녕하세요,<br><strong data-profile="name">JiNS</strong>입니다.</h1>
           <p class="hero__typing">
             <span class="hero__prompt" aria-hidden="true">&gt;</span>
             <span id="typing-text">컴퓨터정보보안을 공부합니다</span><span class="hero__cursor" aria-hidden="true"></span>
@@ -146,20 +147,20 @@
         <div class="about">
           <figure class="about__visual reveal">
             <div class="about__avatar">
-              <img src="images/avatar.svg" alt="안경을 쓰고 노트북 앞에 있는 JiNS의 아바타 일러스트" width="240" height="240">
+              <img src="images/avatar.svg" alt="안경을 쓰고 노트북 앞에 있는 JiNS의 아바타 일러스트" width="240" height="240" data-profile="photo">
             </div>
             <figcaption class="about__tag"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Security · Web · AI</figcaption>
           </figure>
 
           <div class="about__body reveal">
             <p class="about__eyebrow">$ whoami</p>
-            <p class="about__lead">우송대학교 <strong>컴퓨터정보보안전공 3학년</strong><br>JiNS입니다.</p>
+            <p class="about__lead">우송대학교 <strong>컴퓨터정보보안전공 3학년</strong><br><span data-profile="name">JiNS</span>입니다.</p>
             <p class="about__text">
               웹, 파이썬, 인공지능, 안드로이드 앱까지 여러 분야를 직접 만들어 보며 배우고 있습니다.
               만든 과정과 결과는 GitHub에 기록합니다.
             </p>
             <dl class="about__facts">
-              <div><i class="fa-solid fa-user" aria-hidden="true"></i><dt>이름</dt><dd>JiNS</dd></div>
+              <div><i class="fa-solid fa-user" aria-hidden="true"></i><dt>이름</dt><dd data-profile="name">JiNS</dd></div>
               <div><i class="fa-solid fa-cake-candles" aria-hidden="true"></i><dt>출생</dt><dd>2003년</dd></div>
               <div><i class="fa-solid fa-school" aria-hidden="true"></i><dt>학교</dt><dd>우송대학교</dd></div>
               <div><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><dt>전공</dt><dd>컴퓨터정보보안 · 3학년</dd></div>
@@ -466,7 +467,7 @@
   <!-- ===================== Footer ===================== -->
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>&copy; <span id="year">2026</span> JiNS. All rights reserved.</p>
+      <p>&copy; <span id="year">2026</span> <span data-profile="name">JiNS</span>. All rights reserved.</p>
       <ul class="social">
         <li>
           <a href="https://github.com/JiNS03" target="_blank" rel="noopener noreferrer" aria-label="GitHub (새 창)">

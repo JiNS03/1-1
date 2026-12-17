@@ -89,6 +89,9 @@
 ├── data/
 │   ├── journey.json           # Codyssey 단계 · 미션 · 태그 (Codyssey 작업물 목록의 기준)
 │   └── private-projects.json  # 비공개 저장소 소개 (직접 작성, 코드 수정 없이 이 파일만 고치면 반영)
+├── .github/workflows/pages.yml  # 배포: 테스트 → 실제 이름 · 사진 넣기(Secrets) → GitHub Pages
+├── scripts/
+│   └── inject-profile.mjs  # 배포할 때만 data-profile 표시 지점을 실제 값으로 교체
 ├── server/
 │   └── contact-mail.gs     # 메일 발송용 Google Apps Script (script.google.com에 배포, 사이트는 /exec 주소만 앎)
 ├── tests/                  # Node 내장 테스트 (node --test)
@@ -147,6 +150,12 @@
 | 기능 하나가 실패 | `main.js`에서 기능별로 따로 초기화해, 다른 기능은 계속 동작 |
 | JavaScript 꺼짐 | `noscript.css`로 내용은 모두 보이고, 프로젝트는 GitHub 링크로 안내 |
 
+## 개인정보 처리
+
+- 저장소(코드 · README · 스크린샷 · 커밋 기록)에는 실명과 사진이 없고, 가린 값(**JiNS** · 아바타)만 있습니다.
+- 배포할 때 GitHub Actions(`.github/workflows/pages.yml`)가 저장소 **Secrets**의 실제 이름 · 사진으로 `data-profile` 표시 지점을 바꿔서 배포합니다. Secrets는 저장소 어디에도 보이지 않습니다.
+- Secrets가 없거나 잘못되면 가린 상태 그대로 배포됩니다. 로컬 개발도 가린 상태로 동작합니다.
+
 ## 화면 구성 포인트
 
 - **Hero**: 점 격자 배경과 움직이는 빛, 실제 프로필을 `cat profile.json`처럼 보여 주는 터미널 카드
@@ -183,7 +192,7 @@
 
 | 종류 | 대상 | 결과 |
 |---|---|---|
-| 단위 테스트 (`npm test`, Node 내장 `node:test`) | store, 프로젝트 가공·정렬·통계(팀 · 비공개 포함), Journey · 비공개 데이터 검증, 기본 테마, 폼 검증 · 메일 전송(본문 · 함정 칸 · 시간 초과), GitHub 에러 분류·시간 초과, 이스케이프 | **56 / 56 통과** |
+| 단위 테스트 (`npm test`, Node 내장 `node:test`) | store, 프로젝트 가공·정렬·통계(팀 · 비공개 포함), Journey · 비공개 데이터 검증, 기본 테마, 폼 검증 · 메일 전송(본문 · 함정 칸 · 시간 초과), 배포용 개인정보 넣기, GitHub 에러 분류·시간 초과, 이스케이프 | **62 / 62 통과** |
 | 브라우저 E2E (Playwright + Chrome) | 모든 인터랙션, 반응형, 기본 라이트 · 다크 모드 유지, 한국어 메뉴, Journey · 대표작, 스크롤 후 첫 화면 유지, 메뉴 이동 시 소개 · 기술 · 연락이 한 화면을 꽉 채움(3개 화면 크기), 팀 · 비공개 프로젝트 표시, 메일 전송 성공 · 실패 · 봇 차단(메일 서버는 가짜 응답), API 상태 7종 (로딩 · 403 · 500 → 재시도 · 빈 배열 · 네트워크 오류 · 이전 데이터 대체 · 캐시 재사용) | **75 / 75 통과** |
 
 기능을 바꾸는 과정에서 생긴 버그 4개를 배포 전에 테스트로 잡았습니다.
