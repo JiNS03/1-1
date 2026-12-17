@@ -7,7 +7,7 @@ const v = createValidators({ messageMinLength: 10 });
 test("이름: 필수, 공백만 입력 불가, 30자 이하", () => {
   assert.match(v.name(""), /입력/);
   assert.match(v.name("   "), /입력/);
-  assert.equal(v.name("JiNS"), "");
+  assert.equal(v.name("홍길동"), "");
   assert.match(v.name("가".repeat(31)), /30자/);
 });
 
